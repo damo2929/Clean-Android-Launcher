@@ -25,6 +25,8 @@ A minimal Android home-screen app that launches applications and hosts widgets. 
 - **F9** Widgets and their order survive a reboot and a launcher restart.
 - **F10** A widget whose provider has been uninstalled shows a placeholder that can be removed.
 - **F39** Pressing Home closes anything open on top of the home screen: the app list, a menu, or widget editing. Back does the same, and never leaves the home screen.
+- **F40** Swiping up anywhere on the home screen opens the app list, as soon as the finger has moved far enough and without waiting for it to lift. The list appears instantly (N1). The "Apps" button does the same, for anyone who can't swipe.
+- **F41** The swipe never gets in the way of anything else. If the widget or page under the finger can still scroll up, it scrolls instead. A swipe does nothing while widgets are being edited or after a long press, and one that starts in Android's own gesture area at the bottom edge is left to Android. (With three-button navigation, Android itself passes on a swipe that slides up off the buttons, so that one does open the list.)
 
 ### Shortcut bar
 - **F24** A fixed row of app shortcuts sits at the bottom of the home screen. Tapping one launches the app.

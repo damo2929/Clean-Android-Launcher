@@ -3,7 +3,7 @@
     <string name="app_name">Launcher</string>
     <string name="settings_title">Launcher settings</string>
 
-    <string name="home_hint">Hold an empty area, or the apps button, to add widgets and change settings. Hold a widget to resize it</string>
+    <string name="home_hint">Swipe up to see your apps. Hold an empty area, or the apps button, to add widgets and change settings</string>
     <string name="home_apps">Apps</string>
     <string name="home_done">Done</string>
     <string name="menu_add_widget">Add widget</string>

@@ -19,7 +19,7 @@ Runtime dependencies: none apart from the Kotlin stdlib. Test-only dependencies:
 ## 2. Screens
 
 1. **Home** (`MainActivity`, `singleTask`, HOME filter). The wallpaper shows through. Widgets fill rows from the top in order, starting a new row when the next one doesn't fit, and scroll if they overflow. A fixed shortcut bar sits at the bottom: the user's chosen apps plus the "Apps" button. Long-pressing a shortcut offers Replace, Move left, Move right and Remove. Long-pressing an empty area, or the "Apps" button (for when widgets fill the screen), opens a plain menu: Add widget, Edit widgets, Add shortcut, Settings.
-2. **App list.** A full-screen view inside `MainActivity` that is shown or hidden instantly with `View.VISIBLE`/`GONE` and no animation. It has a search box, a `GridView` with N columns, and the letter strip. A `GridView` cannot have a full-width row, so a letter heading is one cell followed by empty cells, and each group is filled up with empty cells to the end of its row. This keeps a single recycling view and no added library. Back or Home returns to the home view.
+2. **App list.** A full-screen view inside `MainActivity` that is shown or hidden instantly with `View.VISIBLE`/`GONE` and no animation. It has a search box, a `GridView` with N columns, and the letter strip. A `GridView` cannot have a full-width row, so a letter heading is one cell followed by empty cells, and each group is filled up with empty cells to the end of its row. This keeps a single recycling view and no added library. It is opened with the "Apps" button or by swiping up. `HomeLayout`, the home view, watches every touch and takes it over once `SwipeUp` recognises a swipe (48 dp, mostly upwards, begun before the long-press time), so an icon under the finger does not open. It does not watch touches that start on something that can still scroll up, in the bottom gesture area, or while widgets are being edited. Back or Home returns to the home view.
 3. **Widget picker.** A plain list of installed providers (label, app name, preview).
 4. **Edit mode.** Opened by holding a widget, or from the home menu. A clear view (`WidgetEditOverlay`) covers the widgets, so they get no touches. It outlines the selected widget and draws three handles: side (width), bottom (height) and corner (both). Tapping another widget selects it. While dragging, only the outline changes; the widget is resized once, on release, which saves redrawing. A bar at the bottom has the same actions as buttons, plus move and remove. The handles are excluded from the system Back gesture, which would otherwise steal drags at the screen edge.
 5. **Settings** (`SettingsActivity`). A row of buttons for the number of columns with a live sample row (a slider would animate), a shortcut bar editor (add, replace, reorder, remove), theme choice, device-colours toggle and a "Set as default home" link.
@@ -38,6 +38,7 @@ uk.damiendye.launcher
 │   ├── WidgetLayout           immutable list of PlacedWidget: add/remove/move/resize, rows, snapping, encode/decode
 │   ├── AddWidgetFlow          steps for adding a widget (bind, permission, set-up); WidgetBinder is the seam to Android
 │   ├── ShortcutBar            immutable list of app keys (component + profile): add/replace/remove/move, limit, encode/decode
+│   ├── SwipeUp                tells a swipe up from other touches
 │   ├── AppSections            starting letter for the device language, groups, and the grid's cells
 │   ├── AppFilter              locale-aware sort, case/accent-insensitive search
 │   └── Settings               data class + defaults
@@ -52,6 +53,7 @@ uk.damiendye.launcher
 └── ui/
     ├── LauncherActivity       base of every screen: theme, no animations, system bars, menus
     ├── MainActivity           home, app list, shortcut bar
+    ├── HomeLayout             the home view; notices the swipe up
     ├── HomeWidgets            widget host lifecycle, add/edit widgets
     ├── WidgetEditOverlay      outline, handles and dragging in edit mode
     ├── ShortcutEditor         shortcut menus and changes, shared by home and Settings

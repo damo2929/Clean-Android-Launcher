@@ -36,7 +36,7 @@ Then make it your home screen:
 ## Using it
 
 ### Apps
-- Tap the **grid button** at the bottom right to see all your apps, grouped by first letter.
+- **Swipe up** anywhere on the home screen, or tap the **grid button** at the bottom right, to see all your apps, grouped by first letter. Start a little above the bottom edge, because Android uses the edge itself to go Home. If a widget under your finger can scroll, it scrolls instead.
 - Tap or slide along the **letters on the right** to jump to a letter.
 - Type in the **search box** to find an app by name.
 - **Hold an app** for its app info, or to uninstall it.

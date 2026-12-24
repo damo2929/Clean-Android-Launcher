@@ -2,9 +2,9 @@
 
 How Clean Android Launcher is tested, and what has not been tested. Requirement numbers refer to [REQUIREMENTS.md](REQUIREMENTS.md).
 
-**Last full run:** 2026-12-24. All 115 automated tests passed: the 78 unit tests on a PC, and the 37 Android tests on Android 12 and Android 16 emulators.
+**Last full run:** 2026-12-24. All 131 automated tests passed: the 86 unit tests on a PC, and the 45 Android tests on Android 12 and Android 16 emulators.
 
-## 1. Unit tests (78)
+## 1. Unit tests (86)
 
 These check the app's logic. They need no device and take a few seconds.
 
@@ -20,9 +20,10 @@ These check the app's logic. They need no device and take a few seconds.
 | `AddWidgetFlowTest` | 9 | F4, F5 | bind, permission and set-up paths; every cancelled path releases the id; resuming after process death |
 | `ShortcutBarTest` | 18 | F25, F27 to F30 | add, replace, remove, move at both ends, limit reached, duplicate app rejected, encode/decode round trip, corrupt entries skipped |
 | `AppSectionsTest` | 9 | F34, F35 | letters with accents, numbers and symbols, several languages; one heading per letter; empty cells for every column count |
+| `SwipeUpTest` | 8 | F40, F41 | how far, how straight and how soon a swipe must be, other directions, long press, cancelled touches |
 | `AppFilterTest` | 8 | F11, F15 | locale sort, case-insensitive and accent-insensitive search, empty query returns all |
 
-## 2. Android tests (37)
+## 2. Android tests (45)
 
 These run inside Android, with real screens, touches and storage. **They clear the launcher's settings, so use an emulator and never a phone you rely on.** Gradle's `connectedDebugAndroidTest` runs on every connected device, so the commands below name one.
 
@@ -43,6 +44,7 @@ adb shell am instrument -w uk.damiendye.launcher.test/androidx.test.runner.Andro
 | `HomeIntentTest` | 1 | F1 | HOME intent resolves to `MainActivity` |
 | `ManifestTest` | 2 | N2, N4, N19 | only the uninstall permission is requested; no services, receivers or providers (N2, N4) |
 | `HomeScreenTest` | 8 | F18, F24, F34, F36, F37, F39, N6 | app list opens and closes with Back and Home, Home does not recreate the screen, chosen columns and shortcuts are shown, letter headings, jumping with the strip, no headings while searching |
+| `SwipeUpGestureTest` | 8 | F40, F41 | opens from empty space, shortcuts and widgets, before the finger lifts; a page that scrolls goes first; nothing while editing, in other directions or from the bottom edge |
 | `WidgetEditTest` | 8 | F8, F31, F32 | side by side, holding a widget starts editing, dragging each handle, the buttons, removing |
 | `AppSourceTest` | 4 | F11, F13, F17 | the list contains the system Settings app and launcher settings, has no duplicates, and reports changes |
 | `ThemeSwitchTest` | 1 | F19, F20 | the home screen follows every theme change made in Settings, several times over |
@@ -54,7 +56,7 @@ The screen must be unlocked, and **Launcher must not be the emulator's default h
 
 | Command | Requirement | What it checks |
 |---|---|---|
-| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 120,217 bytes. |
+| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 127,173 bytes. |
 | `./gradlew checkSbom` | N21 | Fails if the list of third-party parts is out of date. See [DEPENDENCIES.md](DEPENDENCIES.md). |
 | `./gradlew lintDebug` | – | Android's own code checks. No errors. |
 
@@ -65,6 +67,7 @@ Done on an Android 16 emulator with the release build on 2026-12-24, by a script
 | Area | Requirements | What was checked | Result |
 |---|---|---|---|
 | Home | F1, F39 | Is the home app; Home and Back close the app list; Back never leaves the home screen | Pass |
+| Swipe up | F40, F41 | Opens the app list, also on Android 12; the bottom edge still goes Home with gesture navigation | Pass |
 | Shortcuts | F24 to F30 | First-run apps, open, move, remove, replace, add, limit of five | Pass |
 | App list | F11 to F15 | Open an app, app info, a newly installed app appears, uninstall | Pass |
 | Letters | F34 to F38 | Headings, tapping and sliding along the strip, none while searching, also in the app chooser | Pass |
@@ -111,7 +114,8 @@ On the emulator, the hidden launcher used no measurable processor time in 30 sec
 ## 8. Not tested
 
 - Android 13, 14 and 15.
-- Resizing widgets on a real phone.
+- Resizing widgets and swiping up on a real phone.
+- Swiping up on a real widget that scrolls, such as a mail list. The scrolling page around the widgets is tested.
 - Battery use over a day.
 - TalkBack and other accessibility tools.
 - Languages other than English on a device. Sorting and letters are unit tested for German, Swedish and Russian.

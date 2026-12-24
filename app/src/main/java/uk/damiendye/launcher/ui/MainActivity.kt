@@ -24,7 +24,7 @@ import uk.damiendye.launcher.data.AppEntry
 /** The home screen, with the app list as a second view that is shown or hidden instantly. */
 class MainActivity : LauncherActivity() {
 
-    private lateinit var home: View
+    private lateinit var home: HomeLayout
     private lateinit var appList: View
     private lateinit var appGrid: AppGrid
     private lateinit var shortcutBar: LinearLayout
@@ -62,6 +62,8 @@ class MainActivity : LauncherActivity() {
         widgetArea.setOnLongClickListener { showHomeMenu(); true }
         hint.setOnLongClickListener { showHomeMenu(); true }
 
+        home.canSwipe = { !widgets.isEditing }
+        home.onSwipeUp = ::openAppList
         findViewById<View>(R.id.apps_button).apply {
             setOnClickListener { openAppList() }
             setOnLongClickListener { showHomeMenu(); true }

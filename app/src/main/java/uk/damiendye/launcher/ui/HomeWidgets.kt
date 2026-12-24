@@ -60,6 +60,8 @@ class HomeWidgets(
 
     val isEmpty: Boolean get() = layout.widgets.isEmpty()
 
+    val isEditing: Boolean get() = overlay.visibility == View.VISIBLE
+
     init {
         layout.orphans(host.appWidgetIds.toSet(), pendingId).forEach(host::deleteAppWidgetId)
         setUpEditing()
