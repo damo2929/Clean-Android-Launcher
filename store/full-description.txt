@@ -1,0 +1,34 @@
+Clean Android Launcher replaces your phone's home screen with one that is simple, quick and private. It shows only what you put there.
+
+WHAT YOU GET
+• All your apps, one swipe away. Swipe up, or tap the grid button.
+• Apps grouped by letter. Tap or slide along the letters to jump, or search by name.
+• Widgets in the size you want. Drag to resize them, and place narrow ones side by side.
+• Up to five shortcuts of your choice at the bottom of the screen.
+• 3 to 8 icons per row.
+• Light or dark, or let it follow your device. Colours can come from your wallpaper.
+• Work profile apps, shown with their usual badge.
+
+WHAT YOU DON'T GET
+• No news feed, suggested apps or promoted content.
+• No adverts.
+• No animations. Screens open at once.
+• No tracking and no accounts.
+
+PRIVATE, AND LIGHT ON YOUR DATA
+Launcher does not have Android's internet permission, so it cannot go online. It collects no data about you, uses none of your mobile data, and keeps your settings only on your device. Apps you open and widgets you add belong to other developers and follow their own rules.
+
+SMALL
+The app is well under 1 MB and runs no background services.
+
+GETTING STARTED
+1. Open Launcher settings.
+2. Tap "Choose the default home app" and pick Launcher.
+3. Hold an empty part of the home screen to add widgets or change settings.
+You can go back to your old home screen at any time in Android's settings.
+
+FREE AND OPEN SOURCE
+Launcher is free software under the GNU General Public License, version 2. It was developed by an AI agent. You can read the code, see how it is tested and report problems here:
+https://github.com/damo2929/Clean-Android-Launcher
+
+Needs Android 12 or newer.
