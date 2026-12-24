@@ -67,7 +67,7 @@ Done on an Android 16 emulator with the release build on 2026-12-24, by a script
 | Area | Requirements | What was checked | Result |
 |---|---|---|---|
 | Home | F1, F39 | Is the home app; Home and Back close the app list; Back never leaves the home screen | Pass |
-| Swipe up | F40, F41 | Opens the app list, also on Android 12; the bottom edge still goes Home with gesture navigation | Pass |
+| Swipe up | F40, F41 | Opens the app list, also on Android 12; the bottom edge still goes Home with gesture navigation; swiping up to unlock the device does not open it | Pass |
 | Shortcuts | F24 to F30 | First-run apps, open, move, remove, replace, add, limit of five | Pass |
 | App list | F11 to F15 | Open an app, app info, a newly installed app appears, uninstall | Pass |
 | Letters | F34 to F38 | Headings, tapping and sliding along the strip, none while searching, also in the app chooser | Pass |
