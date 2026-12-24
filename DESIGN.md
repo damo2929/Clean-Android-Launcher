@@ -26,6 +26,8 @@ Runtime dependencies: none apart from the Kotlin stdlib. Test-only dependencies:
 
 **[ASSUMED]** The app list is a separate view, as above. Alternative not taken: put the app grid directly on the home screen below the widgets, with no separate app list. This is one less screen and one less tap. The cost is that widgets and apps then compete for space.
 
+**Icon.** App tiles rising out of an opening drawer. `store/icon.svg` is the original and `store/icon-512.png` is the Google Play version. The app's icon (`ic_launcher_foreground`) is the same drawing scaled into the adaptive-icon safe zone, and `ic_launcher_monochrome` is its shape for themed icons. It is original work, with no third-party artwork.
+
 ## 3. Module structure
 
 Pure logic sits in classes with **no Android imports**, so it runs in fast JVM unit tests. Android glue is kept thin.

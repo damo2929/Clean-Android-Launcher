@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- SPDX-License-Identifier: GPL-2.0-only -->
+  <!-- Google Play icon: app tiles rising out of an opening drawer. Google rounds the corners itself. -->
+  <rect width="512" height="512" fill="#3F51B5"/>
+  <!-- Inside of the drawer, seen from slightly above -->
+  <path d="M112 236H400L446 340H66Z" fill="#1A237E"/>
+  <path d="M112 236L66 340H94L126 236Z" fill="#9FA8DA"/>
+  <path d="M400 236L446 340H418L386 236Z" fill="#9FA8DA"/>
+  <!-- App tiles, the same 3x3 grid as the app's own icon; the last row is still in the drawer -->
+  <g fill="#FFFFFF">
+    <rect x="136" y="72" width="68" height="68" rx="16"/>
+    <rect x="222" y="72" width="68" height="68" rx="16"/>
+    <rect x="308" y="72" width="68" height="68" rx="16"/>
+    <rect x="136" y="158" width="68" height="68" rx="16"/>
+    <rect x="222" y="158" width="68" height="68" rx="16"/>
+    <rect x="308" y="158" width="68" height="68" rx="16"/>
+  </g>
+  <g fill="#C5CAE9">
+    <rect x="136" y="244" width="68" height="96" rx="16"/>
+    <rect x="222" y="244" width="68" height="96" rx="16"/>
+    <rect x="308" y="244" width="68" height="96" rx="16"/>
+  </g>
+  <!-- Front of the drawer, with its handle -->
+  <rect x="60" y="318" width="392" height="122" rx="22" fill="#283593"/>
+  <rect x="60" y="310" width="392" height="122" rx="22" fill="#FFFFFF"/>
+  <rect x="196" y="358" width="120" height="26" rx="13" fill="#3F51B5"/>
+</svg>

@@ -15,6 +15,7 @@
 - **Widget resizing** (F8, F31 to F33, 2026-12-24): hold a widget, then drag its handles or use the buttons. Tried on the emulator with real Clock and Calendar widgets.
 - **Letters in the app list** (F34 to F38, 2026-12-24): headings and a letter strip, tried on the emulator.
 - **Swipe up to open the app list** (F40, F41, 2026-12-24): done and tested on Android 12 and 16 emulators. Released in 0.9-RC2.
+- **Drawer icon** (2026-12-24): made for the app and for Google Play (`store/`). **Not in 0.9-RC2**; it goes out with the next release.
 - **Release APK:** about 127 KB signed, against a 1 MB limit. It was 83 KB before Android 12 became the minimum: from then on the build stores the code uncompressed, so Android can run it straight from the APK. Releases are signed with the key in `~/.config/clean-android-launcher/` on the owner's PC. It is backed up in a private repository of the owner's, and the copy there was compared and is identical.
 
 Measured with the release build **before widget resizing and the letters were added**; not measured again since:

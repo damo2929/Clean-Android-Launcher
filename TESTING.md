@@ -56,7 +56,7 @@ The screen must be unlocked, and **Launcher must not be the emulator's default h
 
 | Command | Requirement | What it checks |
 |---|---|---|
-| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 127,173 bytes. |
+| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 128,329 bytes. |
 | `./gradlew checkSbom` | N21 | Fails if the list of third-party parts is out of date. See [DEPENDENCIES.md](DEPENDENCIES.md). |
 | `./gradlew lintDebug` | – | Android's own code checks. No errors. |
 
