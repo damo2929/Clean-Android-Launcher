@@ -2,9 +2,9 @@
 
 How Clean Android Launcher is tested, and what has not been tested. Requirement numbers refer to [REQUIREMENTS.md](REQUIREMENTS.md).
 
-**Last full run:** 2026-12-24. All 114 automated tests passed: the 77 unit tests on a PC, and the 37 Android tests on Android 12 and Android 16 emulators.
+**Last full run:** 2026-12-24. All 115 automated tests passed: the 78 unit tests on a PC, and the 37 Android tests on Android 12 and Android 16 emulators.
 
-## 1. Unit tests (77)
+## 1. Unit tests (78)
 
 These check the app's logic. They need no device and take a few seconds.
 
@@ -18,7 +18,7 @@ These check the app's logic. They need no device and take a few seconds.
 | `ThemeResolverTest` | 6 | F19, F20 | all 3 modes × system light/dark; unknown stored value → SYSTEM |
 | `WidgetLayoutTest` | 22 | F6 to F9, F31, F33 | add (duplicate id replaced), remove, move at both ends, width and height limits, snapping, rows, encode/decode round trip, old text without widths, corrupt string → empty/skips bad entries |
 | `AddWidgetFlowTest` | 9 | F4, F5 | bind, permission and set-up paths; every cancelled path releases the id; resuming after process death |
-| `ShortcutBarTest` | 17 | F25, F27 to F30 | add, replace, remove, move at both ends, limit reached, duplicate app rejected, encode/decode round trip, corrupt entries skipped |
+| `ShortcutBarTest` | 18 | F25, F27 to F30 | add, replace, remove, move at both ends, limit reached, duplicate app rejected, encode/decode round trip, corrupt entries skipped |
 | `AppSectionsTest` | 9 | F34, F35 | letters with accents, numbers and symbols, several languages; one heading per letter; empty cells for every column count |
 | `AppFilterTest` | 8 | F11, F15 | locale sort, case-insensitive and accent-insensitive search, empty query returns all |
 
@@ -48,13 +48,14 @@ adb shell am instrument -w uk.damiendye.launcher.test/androidx.test.runner.Andro
 | `ThemeSwitchTest` | 1 | F19, F20 | the home screen follows every theme change made in Settings, several times over |
 | `NoAnimationTest` | 4 | N1 | resolved theme has a null window animation style; GridView has no layout animation; no view lifts or ripples when pressed |
 
-The screen must be unlocked. Just after an emulator starts, Android can take 10 seconds to report an app change, so `AppSourceTest` waits up to 60.
+The screen must be unlocked, and **Launcher must not be the emulator's default home app**: Android 12 will not let a test close the current home screen. Just after an emulator starts, Android can take 10 seconds to report an app change, so `AppSourceTest` waits up to 60.
 
 ## 3. Build checks
 
 | Command | Requirement | What it checks |
 |---|---|---|
-| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 119,409 bytes. |
+| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 120,217 bytes. |
+| `./gradlew checkSbom` | N21 | Fails if the list of third-party parts is out of date. See [DEPENDENCIES.md](DEPENDENCIES.md). |
 | `./gradlew lintDebug` | – | Android's own code checks. No errors. |
 
 ## 4. Checks done by using the app
@@ -71,13 +72,14 @@ Done on an Android 16 emulator with the release build on 2026-12-24, by a script
 | Adding widgets | F3, F4, F5 | Setup finished, setup cancelled, permission given and refused | Pass |
 | Editing widgets | F6 to F8, F31, F32 | Hold to edit, drag width and height, side by side, move, remove | Pass |
 | Missing widget | F10 | A placeholder is shown and can be removed | Pass |
-| Settings | F17 to F22 | 3 and 8 icons per row, light, dark, follow device, wallpaper colours, default home screen | Pass |
+| Settings | F17 to F22 | 3 and 8 icons per row, light, dark, follow device, wallpaper colours, default home screen, opening Settings again afterwards | Pass |
 | Work profile | F16, F29 | Its apps are listed; a paused profile keeps its shortcuts | Pass |
-| **Removed work profile** | F16, F29 | **If the profile was paused before it was removed, its apps and shortcuts stay** | **Fail, see section 6** |
+| Removed work profile | F16, F29 | Its apps and shortcuts go, even if the profile was paused first | Pass |
 | Tablet-sized screen | N12 | Home screen and app list | Pass |
-| Double text size | N13 | App list passes; Settings is still being looked into | Open |
+| Double text size | N13 | App list and Settings | Pass |
+| Device restart | F9, F23, F28 | Widgets, their sizes and the shortcuts are kept | Pass |
 
-Earlier the same day, by hand: a restart of the device kept the widgets and shortcuts (F9, F28), the launcher was stopped by force during a widget's setup and carried on (F4), and landscape worked (N12).
+Earlier the same day, by hand: the launcher was stopped by force during a widget's setup and carried on (F4), and landscape worked (N12).
 
 ## 5. Speed
 
@@ -93,10 +95,20 @@ On the emulator, the hidden launcher used no measurable processor time in 30 sec
 
 ## 6. Known problems
 
-- **Removed work profiles.** See section 4.
 - **10-second unlock on an OPPO phone.** Caused by the phone's lock screen, not by the launcher. The README has a workaround.
 
-## 7. Not tested
+## 7. Bugs found by testing, and fixed
+
+| Bug | Found by |
+|---|---|
+| Pressing Home left an open menu on the screen | Using the app |
+| Apps from a removed work profile stayed in the list; later, also its shortcuts if the profile was paused first | Using the app |
+| Choosing Settings could reopen Android's default-home screen | Using the app |
+| Dragging a widget's side also changed its height slightly | Using the app |
+| Tapping a letter did not move the list | `HomeScreenTest` |
+| One settings button still had Android's press animation | Looking at a screenshot |
+
+## 8. Not tested
 
 - Android 13, 14 and 15.
 - Resizing widgets on a real phone.

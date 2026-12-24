@@ -69,10 +69,10 @@ class AppSource(context: Context) {
         }
     }
 
-    /** Profiles that are switched on and unlocked. */
-    fun activeProfiles(): Set<Long> = launcherApps.profiles
-        .filter { !users.isQuietModeEnabled(it) && users.isUserUnlocked(it) }
-        .mapTo(mutableSetOf(), users::getSerialNumberForUser)
+    /** Every profile, and whether it is paused: switched off or still locked. */
+    fun profiles(): Map<Long, Boolean> = launcherApps.profiles.associate {
+        users.getSerialNumberForUser(it) to (users.isQuietModeEnabled(it) || !users.isUserUnlocked(it))
+    }
 
     /** Returns false if the app could not be opened. */
     fun launch(key: AppKey, sourceBounds: Rect?, options: Bundle?): Boolean =

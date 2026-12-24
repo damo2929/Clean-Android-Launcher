@@ -95,7 +95,7 @@ class ShortcutBarTest {
 
     @Test
     fun `uninstalls missed while not running are caught up`() {
-        val result = bar.reconcile(installed = setOf(phone, browser, camera), activeProfiles = setOf(personal))
+        val result = bar.reconcile(installed = setOf(phone, browser, camera), pausedProfiles = emptySet())
         assertEquals(listOf(phone, browser), result.apps)
     }
 
@@ -104,11 +104,18 @@ class ShortcutBarTest {
         val workMail = app("mail", work)
         val mixed = ShortcutBar(listOf(phone, workMail))
 
-        assertEquals(mixed, mixed.reconcile(installed = setOf(phone), activeProfiles = setOf(personal)))
+        assertEquals(mixed, mixed.reconcile(installed = setOf(phone), pausedProfiles = setOf(work)))
         assertEquals(
             listOf(phone),
-            mixed.reconcile(installed = setOf(phone), activeProfiles = setOf(personal, work)).apps,
+            mixed.reconcile(installed = setOf(phone), pausedProfiles = emptySet()).apps,
         )
+    }
+
+    @Test
+    fun `shortcuts of a removed work profile are dropped`() {
+        // The profile is not paused: it no longer exists at all, whatever state it was in before.
+        val mixed = ShortcutBar(listOf(phone, app("mail", work)))
+        assertEquals(listOf(phone), mixed.reconcile(installed = setOf(phone), pausedProfiles = emptySet()).apps)
     }
 
     @Test

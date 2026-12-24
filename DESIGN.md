@@ -85,7 +85,7 @@ Phone, messages, browser and camera are found by resolving their standard intent
 
 **Back.** From Android 16, apps targeting API 36 no longer get `onBackPressed`. The app list therefore registers an `OnBackInvokedCallback` on Android 13+ while it is open, and uses `onBackPressed` below that.
 
-**App list changes.** `LauncherApps.Callback` drops the changed package's icons and reloads the list on the worker thread. If the home screen is hidden, the reload waits until it is shown (N2). Profiles being added, paused or removed are not reported app by app, so the active profiles are compared each time the home screen is shown.
+**App list changes.** `LauncherApps.Callback` drops the changed package's icons and reloads the list on the worker thread. If the home screen is hidden, the reload waits until it is shown (N2). Profiles being added, paused or removed are not reported app by app, so the profiles and their state are compared each time the home screen is shown.
 
 **Backup.** Switched off, because widget ids are only valid on the device that made them.
 

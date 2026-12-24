@@ -35,7 +35,7 @@ class MainActivity : LauncherActivity() {
     /** Apps changed while the home screen was hidden. The work waits until it is shown again (N2). */
     private var appsOutOfDate = true
     /** The profiles the list was loaded with. Adding, pausing or removing one is not reported app by app (F16). */
-    private var loadedProfiles: Set<Long> = emptySet()
+    private var loadedProfiles: Map<Long, Boolean> = emptyMap()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -97,7 +97,7 @@ class MainActivity : LauncherActivity() {
         showShortcuts()
         widgets.start()
         updateSystemBarIcons()
-        if (appsOutOfDate || app.appSource.activeProfiles() != loadedProfiles) reloadApps()
+        if (appsOutOfDate || app.appSource.profiles() != loadedProfiles) reloadApps()
     }
 
     override fun onStop() {
@@ -173,8 +173,8 @@ class MainActivity : LauncherActivity() {
 
     private fun reloadApps() {
         appsOutOfDate = false
-        loadedProfiles = app.appSource.activeProfiles()
-        val active = loadedProfiles
+        loadedProfiles = app.appSource.profiles()
+        val paused = loadedProfiles.filterValues { it }.keys
         app.worker.execute {
             val source = app.appSource
             val loaded = source.load()
@@ -186,7 +186,7 @@ class MainActivity : LauncherActivity() {
                 // Catches uninstalls that happened while the launcher was not running (F29).
                 val bar = shortcuts.load()
                 val installed = bar.apps.filterTo(mutableSetOf(), source::isInstalled)
-                shortcuts.save(bar.reconcile(installed, active))
+                shortcuts.save(bar.reconcile(installed, paused))
                 showShortcuts()
             }
         }
@@ -248,7 +248,11 @@ class MainActivity : LauncherActivity() {
             if (!shortcuts.load().isFull) add(R.string.shortcut_add to { shortcuts.add() })
             add(R.string.menu_settings to {
                 startActivity(
-                    Intent(this@MainActivity, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    // Clears anything left open on top of the settings, such as Android's default-home screen.
+                    Intent(this@MainActivity, SettingsActivity::class.java).addFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                            Intent.FLAG_ACTIVITY_SINGLE_TOP,
+                    ),
                     noAnimation,
                 )
             })

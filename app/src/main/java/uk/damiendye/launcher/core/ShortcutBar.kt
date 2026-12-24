@@ -34,9 +34,12 @@ data class ShortcutBar(val apps: List<AppKey> = emptyList()) {
     fun removePackage(packageName: String, profileId: Long) =
         ShortcutBar(apps.filterNot { it.packageName == packageName && it.profileId == profileId })
 
-    /** Drops apps that are gone, but keeps those whose profile is paused and so cannot be checked (F29). */
-    fun reconcile(installed: Set<AppKey>, activeProfiles: Set<Long>) =
-        ShortcutBar(apps.filter { it in installed || it.profileId !in activeProfiles })
+    /**
+     * Drops apps that are gone, but keeps those whose profile is paused and so cannot be checked (F29).
+     * A profile that was removed is not in [pausedProfiles], so its shortcuts go.
+     */
+    fun reconcile(installed: Set<AppKey>, pausedProfiles: Set<Long>) =
+        ShortcutBar(apps.filter { it in installed || it.profileId in pausedProfiles })
 
     fun encode(): String = apps.joinToString(";") { it.encode() }
 

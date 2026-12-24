@@ -87,6 +87,7 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 - [REQUIREMENTS.md](REQUIREMENTS.md): what the app must do
 - [DESIGN.md](DESIGN.md): how it is built, and why
 - [TESTING.md](TESTING.md): every test, and what has not been tested
+- [DEPENDENCIES.md](DEPENDENCIES.md) and [sbom.cdx.json](sbom.cdx.json): all third-party parts and their licences
 - [CHECKPOINT.md](CHECKPOINT.md): the current state of the work
 
 ## Licence

@@ -1,4 +1,4 @@
-# Checkpoint: session 1 (2026-12-24, saved 17:40): supports Android 12 to 17, and that version is on the owner's phone
+# Checkpoint: session 1 (2026-12-24): 0.1.0, public on GitHub under GPLv2
 
 > Read this first when resuming. Then read [REQUIREMENTS.md](REQUIREMENTS.md) and [DESIGN.md](DESIGN.md) (the source of truth).
 
@@ -6,8 +6,9 @@
 
 - **Stage:** every functional requirement is implemented. It runs on Android 12 and Android 16 emulators and on the owner's phone (OPPO CPH2791, Android 17).
 - **Repo:** `git@github.com:damo2929/Clean-Android-Launcher.git` (public), branch `main`.
-- **Tests:** 77 unit tests and 37 Android tests pass, the Android tests on both Android 12 and 16.
-- **Android versions** (N11, decided by the owner on 2026-12-24): the last 6 years, so Android 12 (API 31) and newer. The code for older versions was removed, including a theme bug seen on Android 11. Installed on the phone at 17:37 on 2026-12-24. Lint has no errors.
+- **Tests:** 78 unit tests and 37 Android tests pass, the Android tests on both Android 12 and 16. See [TESTING.md](TESTING.md).
+- **Dependencies:** listed in [DEPENDENCIES.md](DEPENDENCIES.md) and `sbom.cdx.json`. Run `./gradlew updateSbom` after changing one.
+- **Android versions** (N11, decided by the owner on 2026-12-24): the last 6 years, so Android 12 (API 31) and newer. The code for older versions was removed, including a theme bug seen on Android 11. Installed on the phone at 17:37 on 2026-12-24. **The phone does not have the two fixes made after that** (removed work profiles, and Settings reopening the default-home screen). Lint has no errors.
 - **Widget resizing** (F8, F31 to F33, 2026-12-24): hold a widget, then drag its handles or use the buttons. Tried on the emulator with real Clock and Calendar widgets. Installed on the phone on 2026-12-24 as an update over the first version.
 - **Letters in the app list** (F34 to F38, 2026-12-24): headings and a letter strip, tried on the emulator. Installed on the phone on 2026-12-24 as an update; it opened and ran there.
 - **Release APK:** about 119 KB unsigned, against a 1 MB limit. It was 83 KB before Android 12 became the minimum: from then on the build stores the code uncompressed, so Android can run it straight from the APK. There is no release signing key yet.
@@ -41,14 +42,13 @@ Measured with the release build **before widget resizing and the letters were ad
 
 ## 3. Not checked yet
 
-- **Known bug:** a work profile that is paused and then removed leaves its apps and shortcuts behind. See [TESTING.md](TESTING.md).
 - **Android 13, 14 and 15.** Not run. Android 12 and 16 are tested, and the phone has 17.
 - **The newest build opening on the phone.** It was installed at 17:37 while the phone was locked. Installing always closes Launcher, so OPPO's home screen may show until Home is pressed. The build before it (with the letters) did open and run there.
 - **Resizing on the phone.** The version with resizing (installed 16:58) opened there without a crash, but nobody has resized a widget on it yet. Watch for the Back gesture getting in the way at the right-hand edge.
 - Everyday use on the phone: the Back gesture, theme switching and battery use. Only start-up and scrolling were measured there.
 - The unlock workaround (section 2a) after a phone restart, and with the newest build. It has been seen working on two unlocks.
 - The occasional late frame on the first scroll, probably icons still being drawn. Not investigated.
-- The "Uninstall" menu item, "Widget unavailable" placeholder, pausing a work profile, tablets, large font sizes, TalkBack.
+- TalkBack.
 
 ## 4. Decisions
 
@@ -92,6 +92,7 @@ adb -s <phone id> install -r /tmp/launcher.apk
 
 ## 6. Waiting for the owner
 
+- Put the build with the two fixes on the phone?
 - Unlock the phone, press Home, and confirm that Launcher opens with the widgets and shortcuts intact.
 - Is GPLv2 only right, or "version 2 or later"? Kotlin's library uses Apache 2.0, which the FSF says is not compatible with GPLv2 alone.
 - Delete the Android 8.0 and 11 emulators and images (`launcher-test-26`, `launcher-test-30`, about 8 GB)? They are no longer needed.

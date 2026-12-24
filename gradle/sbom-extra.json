@@ -1,0 +1,11 @@
+[
+  {
+    "type": "file",
+    "bom-ref": "material-design-icons",
+    "name": "Material Design icons",
+    "description": "Shapes of the delete, move, resize and similar icons, copied into app/src/main/res/drawable",
+    "scope": "required",
+    "licenses": [ { "license": { "id": "Apache-2.0" } } ],
+    "externalReferences": [ { "type": "website", "url": "https://github.com/google/material-design-icons" } ]
+  }
+]

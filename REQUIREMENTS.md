@@ -95,4 +95,5 @@ A minimal Android home-screen app that launches applications and hosts widgets. 
 ### Licence and openness
 - **N16** The app is free software under the GNU General Public License, version 2.
 - **N17** The README is written for people who use the app, and says plainly that the app was developed by an AI agent.
+- **N21** Every third-party component is listed with its version and licence, in [DEPENDENCIES.md](DEPENDENCIES.md) and in a CycloneDX SBOM (`sbom.cdx.json`). The SBOM is made by the build, which fails if it is out of date.
 - **N18** No personal details, signing keys or built apps are kept in the public repository.

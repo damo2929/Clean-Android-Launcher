@@ -1,0 +1,1307 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.6",
+    "version": 1,
+    "metadata": {
+        "tools": {
+            "components": [
+                {
+                    "type": "application",
+                    "author": "CycloneDX",
+                    "name": "cyclonedx-gradle-plugin",
+                    "version": "3.6.1"
+                }
+            ]
+        },
+        "component": {
+            "type": "application",
+            "bom-ref": "pkg:maven/uk.damiendye/clean-android-launcher@0.1.0?project_path=%3Aapp",
+            "group": "uk.damiendye",
+            "name": "clean-android-launcher",
+            "version": "0.1.0",
+            "purl": "pkg:maven/uk.damiendye/clean-android-launcher@0.1.0?project_path=%3Aapp",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/damo2929/Clean-Android-Launcher"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "GPL-2.0-only"
+                    }
+                }
+            ]
+        }
+    },
+    "components": [
+        {
+            "type": "file",
+            "bom-ref": "material-design-icons",
+            "name": "Material Design icons",
+            "description": "Shapes of the delete, move, resize and similar icons, copied into app/src/main/res/drawable",
+            "scope": "required",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "externalReferences": [
+                {
+                    "type": "website",
+                    "url": "https://github.com/google/material-design-icons"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.annotation/annotation-jvm@1.7.0?type=jar",
+            "group": "androidx.annotation",
+            "name": "annotation-jvm",
+            "version": "1.7.0",
+            "description": "Provides source annotations for tooling and readability.",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "57648573f37f082988423cbc112f763c"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "920472d40adcdef5e18708976b3e314f9a636fcd"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "e36b8e4b8393a4adc74e3d4ab22ad5a36396f0cea2e40b5734eae14937dfd224"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "901d3bf6b1648ca992e1d9cb20a1d7d15d57fb7dd7fcc75ddbb1cb1a53b11ad57daf02e72431ec2e7b49e1ceae5e8683fb0136f168d615a4832b7cd30ba91108"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "55ab2ddfc7df3c17423d8a81b905cf78d34f7bfd7697e15980db3dcc54081c08"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "65272ea57bd8fe0ab40c1899df349dc0a56853985114594d11cd9a150432ae3bfa185cec6728e0ac823cce3f153df7a71ed409214051777e6e9e1f75d3136149"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "8903c1f96dafb9b20da2d1817489d4f61cd7714b0b3563406dc797f1605d37efef97bf37dab1cc45a1be54985cb861ba"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "7bec228a6cc5efa946f23a08cb72cbab2c3d30ad88255d3244633966ae6edbfdb6506d65202bc044fc9eaecc3bcf010e"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.annotation/annotation-jvm@1.7.0?type=jar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://cs.android.com/androidx/platform/frameworks/support"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom",
+            "group": "androidx.annotation",
+            "name": "annotation",
+            "version": "1.7.0",
+            "description": "Provides source annotations for tooling and readability.",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://cs.android.com/androidx/platform/frameworks/support"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.2.0?type=jar",
+            "publisher": "The Android Open Source Project",
+            "group": "androidx.concurrent",
+            "name": "concurrent-futures-ktx",
+            "version": "1.2.0",
+            "description": "Kotlin Extensions for Androidx implementation of Guava's ListenableFuture",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "e61240bd54362ae975339560fd496e76"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "13b49fdb58c74bdfb12eb131b5e22d6d09683e30"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "e1f3e17bb4358ccd6c77ca45f70635c9aba237261f19eaa4f64a0218c00e2a3e"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "dd1c96cf4d3094deee7d3eee117adb179e2d991eb32df70dfdbd78c2af79440e3ec1d34fce300fc639db3f116a08af1ef627a1a08210aa7f9f3b25e003293c8e"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "eb3823e217e2d717204d48ea930e0730c3a053b553fb6348ba15563061b120ac"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "23f5b20fd4b10e7b78277b5ac23730130735eb76cad5c0da78b7c698ed207e87de71135a3831a111ab714713e2a3e47cd2de905571e3d5230610dec62aecbe30"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "57efeea57eeff7bdf60aa2b3900bbd1fa2494a12291a2d8fd4ebeb165899b1f86a9257070a45db9cf9b0b0143c5116a7"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "a227bdb2b2794c64f28a44bd35cd266b23b5bb43bbb5ac62f7fba3bd5756c2238afd2c33817cb603f3487b3f48baa1a3"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.2.0?type=jar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://cs.android.com/androidx/platform/frameworks/support"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.concurrent/concurrent-futures@1.2.0?type=jar",
+            "publisher": "The Android Open Source Project",
+            "group": "androidx.concurrent",
+            "name": "concurrent-futures",
+            "version": "1.2.0",
+            "description": "Androidx implementation of Guava's ListenableFuture",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "f322aa6f5f2ea260635698e1dd351fa2"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "6a1dfd69226e148898410721f4b14315343d1429"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "4810315a798690b5d3bb40c92bcd41c045fd2c36bbfc50b27cbac3d6a0eda190"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "76ff67cd4a68d070b3ec31cb970b82fe774bb76b068423c6c16beb72300a1635e3edaabcb146a9b1943ae8edc45458d562c5597cdc88cfd2476aa4083cb95a0b"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "713c35625abfa6dcedd755bbc9427886fbc8dae7b70912d8994670c7832d251f"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "819c38c4def962a6505ab3cb608ddda9251f825e6c7ec42ed62f671980cf90af1b10d05d7fc32de753d65e70e4d1b4573c4e3c7981cae65d272517b479042fc5"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "fcb2c527e2c4a9e8e515c1d1e5d96853eec5936bdffb4b749013e51b1b216ea944eb7dd18847773e228effe8aba81c50"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "5d71c251847fb20fb7585ad2f927048883648ff5c5fd36a3391f875df5524827158824ea04e3929bbc6c9a93ff907492"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.concurrent/concurrent-futures@1.2.0?type=jar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://cs.android.com/androidx/platform/frameworks/support"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-common@2.3.1?type=jar",
+            "group": "androidx.lifecycle",
+            "name": "lifecycle-common",
+            "version": "2.3.1",
+            "description": "Android Lifecycle-Common",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "6dc11266c5c0aa964aeb11a565b389d9"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "fc466261d52f4433863642fb40d12441ae274a98"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "15848fb56db32f4c7cdc72b324003183d52a4884d6bf09be708ac7f587d139b5"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "82ff03b0e8bc8e6045f2258dc0b17d84a4782b7e2b5b93609dd3afcfd6a760c711f1b8e139d93536dd2a0f0c64adc525783aebd82e01e4324d7ed2e99e388b08"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "af8d19ac0a1bd0b9c2126e8d4cad9315aaab290c4f7ddd3cccf397b86581a7ce"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "bdf181c54fc8afd6b8b4ac4b49885cbe8816cc3230b7dd7668d7bb8fb60f8fedc26b813c5e722843acf5342bf11cb2f0ba508e747aae52a73c65264aa255aa20"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "d5b295ce39e3ac1c59cc91b565b29791cebe3062fc13bfce24ecff94a0e49af95673feae11905353e01b24d84e1cd6a3"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "e257458467b74b712e22a2a33bd7cf2f05c4bd6b865cccf6078b45bea09500a0491ca8c89928ae78c6b682510bbe2876"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-common@2.3.1?type=jar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://cs.android.com/androidx/platform/frameworks/support"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.test.ext/junit@1.3.0?type=aar",
+            "group": "androidx.test.ext",
+            "name": "junit",
+            "version": "1.3.0",
+            "description": "The AndroidX Test Library provides an extensive framework for testing Android apps",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "5a5143e4f90c5bc8a414616c0d999617"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "1461515f981eb6342553074fc9ffa0528c083f86"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "3363df84da4540ba8daff02c3f7cd65471037a6a5370591a7e6deba377b36e7f"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "66dd7996af7100fc2873ad4839eb4a88df22178ac0a5977b456aafe92cda549012456f198de631deacab5a9aede14001383b179a627ef120a99c106cfc874103"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "454a0e28aa4c65b7c21276769c6bd53e6caf2f2dab82067fc74494fac479be6f"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "56e51839b4f5237b4a8d75c873ad14a953e03498273d111269bfd6ba5063e057d0b7081942c28766dc7c718c15bbcfde94928ffd063a0b7cea780d6bc02e79fb"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "f123966816f91062b9a6b02de23d264e129bfce9fa1c0c031b08c3e9603ffaedcda6fdcec94fbd707dff2f89103ec832"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "c8744e81bd7c1c48bf257c600794a713580e7320040661a1ccf29e91b5eebeecfdb34fe6a690e6f44b69ffd189cd4f61"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.test.ext/junit@1.3.0?type=aar",
+            "modified": false,
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.test.services/storage@1.6.0?type=aar",
+            "group": "androidx.test.services",
+            "name": "storage",
+            "version": "1.6.0",
+            "description": "The AndroidX Test Library provides an extensive framework for testing Android apps",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "e374f3ab038feafacbdc20ad8991f21d"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "25ee07e80508898ef0fb74ddec44f56fd7221011"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "f97e3cf6aaf4e3fb97ef219d37a9c0a0720183c1f6db87b37642521e26fb6d30"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "a4ea2695dec310255b8dbc64af6157c1a674325d3e572d0307b9649a5dafecb31bc741ee6b83621b8015df62344ecd24512079082a84306591cea9388b80c747"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "9f1de5adf766b85394dedac183f1b89761bfad60520558e38df1d0678acf73e3"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "35f0e4e740d7ade994d5cb1659f034597f089ce578692358c54590eb12163f3f2e2e56ee9b73a35277af34907caa17742c894b42de00f666609e8c0586913f5d"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "f3659f0861eba75a1fa007ad3138eeb0db33f2da5ff274417792cb049c3b4ddf2489d5e2a2a5e26475acb1b7e4d417fb"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "7f800848eef89d2aa276a815212c32689888c5de037ac30dc3a539f935b3bd1d581f606e5fae72e5abfaa588d32d3a2f"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.test.services/storage@1.6.0?type=aar",
+            "modified": false,
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.test/core@1.7.0?type=aar",
+            "group": "androidx.test",
+            "name": "core",
+            "version": "1.7.0",
+            "description": "The AndroidX Test Library provides an extensive framework for testing Android apps",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "a955fa244c6a5b150b738087af32eba0"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "442a8eec92a3a26cd48e9605b161611520efd586"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "f4dacd8edceeec48e0c76ecf28339b28f4b4f6b74f8e34e9e59b472c27d9eb81"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "17b9202a5ea2d6f60723be95e86632be6efa7c8db1719e631cf8cbde078f2d9002c0adcbe6b4dfb611ba4b639099f0ae8f212e179830942ea845287c17fe7ccd"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "65df59a8bd6b687b32fe4aaba7e1159a41abf1be834e7b85d3969054f4cc1cd1"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "3807b63332674223fa4ddc59f475870e7eb832f367f9efed726d0f5776ac740e1b1eb9941b9c9109ad7980ddfddc22e7d0ac8079c84808623eeb3f7e6ac19f8d"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "a5b3932c37d3a4f5614e68eccd1d3235c629ea6789597e2bc007f8aead5a7c310598d77beceddeae41d5cafdba304265"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "442968aa8ce735656373ea9cfe65281e82baf408727f848c01b5d2079ecede738af3c9b2d0d4578ae00a6d265f2d2225"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.test/core@1.7.0?type=aar",
+            "modified": false,
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.test/monitor@1.8.0?type=aar",
+            "group": "androidx.test",
+            "name": "monitor",
+            "version": "1.8.0",
+            "description": "The AndroidX Test Library provides an extensive framework for testing Android apps",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "c48ce6724af5d17cb015a57767b2f5ee"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "3b49e700fa301ccfc2126d60d0a2064836cfec85"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "56cb7496a06d9f2dca7d3ff76c50a8a30bd18e00a24a3b267d5a31437b278e67"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "43a022ac6969f9c69a8f8c0ec77e96f4840c83877f2ff7ee8e6394fe63e88f9ee31973647bab64a142f2b3187bd4d6b96f99e421ea742486977caa4b550bea26"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "27e8b33b6555f73c646ca652d223202aa1947b33d38e5a5d55548cb44961a54a"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "513f3d5547b9f0ef82693d617ae031969ce61fa8a7d263e01359326a3fc1b5702a2bb01e6e9983dcc05df1fcaa4836de09a21bd27fc747780b2179a66e01a1e4"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "9ee8c925b122af6d8a7595bf460fcff4200f243a90cb67eded0409d8f38a8e1663bf15b0e2d2ecf63da3cf401e55092d"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "b1de81e9183abe6037e6b429258d86ef5d5da8911b3e270fff6b6dea1607490168b0053aea27b1aaf96389f3eb10686b"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.test/monitor@1.8.0?type=aar",
+            "modified": false,
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.test/runner@1.7.0?type=aar",
+            "group": "androidx.test",
+            "name": "runner",
+            "version": "1.7.0",
+            "description": "The AndroidX Test Library provides an extensive framework for testing Android apps",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "c8309c9457610547c50caaa4ae7cb2e2"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "ad0c5f9cec6021f875a7bd1ed9599083b144f58d"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "970311c47119928a2e406a88892a3d270387cc5a49a181a1c44511105b41b818"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "dbd9e8bd093eb78228886eb9fd33ab2023c323694fd88417ad63cb653428c96758b147a9a0bedb214738e8fc3626cb29d98d0f6e595329c8c8771e19007a6e98"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "73bb24ad6d669fd3fc1a2af935c01e332667e69377140e36707140aa785151a6"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "0e0e6e402ad3652d3def609e2b0647efbdbbbc331206f24fb15965956609cab883ca38295fc722d0c819681de9cf53e2cfd9c120cf0c79c01154550baf31a685"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "1f16bf9d110052f8e9e563b0339d841a087426d39469ec84bcfd77dda8adfaac373a5f99e2adbe01ea77ac60f3d8ff6d"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "040e2e57919d749c4cae326bc6b839d98aef87a8df25762bfb8ef561f431207b0767787e7f0245c37ee69d4967f99e25"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.test/runner@1.7.0?type=aar",
+            "modified": false,
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/androidx.tracing/tracing@1.1.0?type=aar",
+            "group": "androidx.tracing",
+            "name": "tracing",
+            "version": "1.1.0",
+            "description": "Android Tracing",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "4756a2b9656d414186b2dc0dfb23b613"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "cdc41b1335c3857e4136d399f6a7962663d05e5e"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "5b78e2c618fc10b3d14decc01df76158f15954ad746aacf0607766721da081f6"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "6797ea92a90fcb525d11b337adfce09595cc1fc422a40a91fbf5fcdcdd11be04336bb416eced5431e46f6eada3679fbb16b0e336c589273af8c88c03766e7312"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "49da68875c39e86882067c83f063e109319814400b6075137fcffb0562221fa7"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "87c0b9acf95d7fca11a0fb62690300b4ea66e27b6a874208472a579d84bc5f9156324d769f5cedf48447aae0d12dcbd37ef87bc78be88959451ba5f7403c62e2"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "32f0f31f0bdd659897a79a8e08f645d18bff47e32a42c2b2a428764b448e1394b911d0a0d148535923c3573401ebb543"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "170f3aee24fee8c2646c58ad3967947be70ea524212aa7c6868c83a0e29085bc2478cdaf7b30c157c7ae06c5e0ba5a7c"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/androidx.tracing/tracing@1.1.0?type=aar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://cs.android.com/androidx/platform/frameworks/support"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/com.google.guava/listenablefuture@1.0?type=jar",
+            "group": "com.google.guava",
+            "name": "listenablefuture",
+            "version": "1.0",
+            "description": "Contains Guava's com.google.common.util.concurrent.ListenableFuture class, without any of its other classes -- but is also available in a second \"version\" that omits the class to avoid conflicts with the copy in Guava itself. The idea is: - If users want only ListenableFuture, they depend on listenablefuture-1.0. - If users want all of Guava, they depend on guava, which, as of Guava 27.0, depends on listenablefuture-9999.0-empty-to-avoid-conflict-with-guava. The 9999.0-... version number is enough for some build systems (notably, Gradle) to select that empty artifact over the \"real\" listenablefuture-1.0 -- avoiding a conflict with the copy of ListenableFuture in guava itself. If users are using an older version of Guava or a build system other than Gradle, they may see class conflicts. If so, they can solve them by manually excluding the listenablefuture artifact or manually forcing their build systems to use 9999.0-....",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "2178c2b8a4772361ebd09348c60381f4"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "c949a840a6acbc5268d088e47b04177bf90b3cad"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "22eec60e16983b6d52ef77a77dc7005c0100ac04b88104503c477d2fe8de967b0d543ee8c8a084fd32e0501571732dab0543b144bd025b4eb1c50481fac284ff"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "f753cdf3f367f0b73811454b3f66d7f8fc1f0fc7a04f83f7eacdc5888a0d95de"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "b060ae29ec2d2d005d1c34d7124ebcc7d265e7efa76bcff4c720446f602c3bc4f0a62e5903c7cf53dbf2d00325aaa86b49d72fe3f84d98f81ed96165c2a091f2"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "71c62f3b8f821e59030554e632829c798bcfdb5d12461555844119c5997d98e921261566b97f8d68a35e4e85fe186b1b"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "68702040a99e1c6fad5668bdd8bb9c2b4cdb8c50fe99816f45abbc8f28f7b849b73bf3e5a64a70d902b47e99b7602814"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/com.google.guava/listenablefuture@1.0?type=jar",
+            "modified": false,
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/junit/junit@4.13.2?type=jar",
+            "publisher": "JUnit",
+            "group": "junit",
+            "name": "junit",
+            "version": "4.13.2",
+            "description": "JUnit is a unit testing framework for Java, created by Erich Gamma and Kent Beck.",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "d98a9a02a99a9acd22d7653cbcc1f31f"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "a31b9950f929a7e5a600d89787ef40e42a8a8e2392e210d0c0f45b3572937670a18a524f1815508cd1152cd1eaa7275cb7430ba45c053be365c83c231bccd3f0"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "a06b3fd2fd1d9f4306b58125484e3605a395afe5ffe2c801e43ae462f366a430"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "a6d25ce3c14f9065f06dfd0e68e1dad5c03bd5de0a302c44ca4733d2cb87ec1bc6f0abd36d65aeee8caf328b6881432c4b682fa4b4b1fa931c3c950de5129fb2"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "9f85c56a77c699eb87630b9e8224068a34c296bcd9aadb52248dd4665036f5bf1048fe75e5cb590b59e7855ca716acae"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "590cfd9396424583879ca8ad732870406bab18325ac72fb2bbe188b9611278d6341700badf7cfc32525b8ff42900c905"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "EPL-1.0",
+                        "url": "http://www.eclipse.org/legal/epl-v10.html"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/junit/junit@4.13.2?type=jar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "website",
+                    "url": "http://www.junit.org"
+                },
+                {
+                    "type": "build-system",
+                    "url": "https://github.com/junit-team/junit4/actions"
+                },
+                {
+                    "type": "distribution",
+                    "url": "https://github.com/junit-team/junit4/wiki/Download-and-Install"
+                },
+                {
+                    "type": "issue-tracker",
+                    "url": "https://github.com/junit-team/junit4/issues"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/junit-team/junit4"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/org.hamcrest/hamcrest-core@1.3?type=jar",
+            "group": "org.hamcrest",
+            "name": "hamcrest-core",
+            "version": "1.3",
+            "description": "This is the core API of hamcrest matcher framework to be used by third-party framework providers. This includes the a foundation set of matcher implementations for common operations.",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "6393363b47ddcbba82321110c3e07519"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "42a25dc3219429f0e5d060061f71acb49bf010a0"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "e237ae735aac4fa5a7253ec693191f42ef7ddce384c11d29fbf605981c0be077d086757409acad53cb5b9e53d86a07cc428d459ff0f5b00d32a8cbbca390be49"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "f679af77deedf69b3c3066f7916583848c6fd32a950f9c0b0e2ef1da121717ba"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "bca821931e438a1977b7b4356b5f8cebf485634f82159d505c48267c34e6a0f4fde9c2917331365f66dc0e52e2ca3a2db5256863584110c27ecebefc28741f63"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "4b5297d2a12cc32b824153afc83f1ba9f1869ca288330f0a2f759659d09e4c420eb6ba4a1efbfa0657b625edd41293d5"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "b14d34985c0a78cf0ba19b5a18bffd403e08adcb2afde228ddef6e16121c7046dbebf58c04d3419311c4496c48aa93be"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "BSD-3-Clause"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/org.hamcrest/hamcrest-core@1.3?type=jar",
+            "modified": false,
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar",
+            "group": "org.jetbrains.kotlin",
+            "name": "kotlin-stdlib",
+            "version": "2.2.10",
+            "description": "Kotlin Standard Library",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "ab998b5a8873e563556557820409af83"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "30de6faa127a4a012db8e71bf1b9c0a99b1402b2"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "9c67cc79efd6b9215b49d2a4308f5f3433537376c7c88e89bdd6729bd096e61a"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "4bfdea9c22f5d73691c74e602acc04d5c1552e38c09b7dbbd31909c0c557c7720106c6802678ba92563a72d3560fdea0f32fa5639d99bdf752ddd303c30c2fd5"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "9fb62740c9e9db72c6896831d980e570221d5e94db403d03bd8f19b059a0b270"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "d4d7d1fcdcbdc45f4c12d5f83e1b6aea743edec20c5e85f28b0418e02f418e73f25e7899154152c50ee2c02927ed694eaa8ef6273e696f0a2aa20643c0256fe0"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "f86f025bdf8f8f5623b4ad03df22889352266c0d862e8c354fa1146681d3a6f72c91a901f5cc5786e77a0a64d41a36a5"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "e3d5adc7841dcce566da129acdec4fe62d442fcda5854c7690003da969ec1874bcdb5b2dc55c7018db60378ae7074232"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/JetBrains/kotlin"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "false"
+                }
+            ],
+            "scope": "required"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.8.1?type=pom",
+            "group": "org.jetbrains.kotlinx",
+            "name": "kotlinx-coroutines-bom",
+            "version": "1.8.1",
+            "description": "Coroutines support libraries for Kotlin",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.8.1?type=pom",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/Kotlin/kotlinx.coroutines"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.1?type=jar",
+            "group": "org.jetbrains.kotlinx",
+            "name": "kotlinx-coroutines-core-jvm",
+            "version": "1.8.1",
+            "description": "Coroutines support libraries for Kotlin",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "c477c52e713d7633276652efdcaee272"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "00bb0e192bd7c2b6b8217440d36e9758e377e450"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "f3d4f5de1c391bbcc20f3b3435ccbac013521e76b6902d7d59635ec15c1f797e"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "75438ba95e596280363f60007fc4586e3341c679b628c3ec7f393f8d44acf44ea74f4399de27dce40cd2c5bc6394f47cfb6949f777a32867f9b967a83af6b52f"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "7479be5ab5aba1bc51c5b42e92490578aac0fc6b0cb1bc6340ce961f7c9bc4c3"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "0988351d7f15b10c22fff08726a75e57eb1bbde4478e3690f0ffe8e4c176cddd15e6916655c0c2f5cd07ced702f0ecf57d24e72e273ca69470ac8bbea5382e18"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "4b518880746eeee26fd57ebe22863f06a836724b90cc4063f1c2f7442413a47eb0b5323064ec00a2e13338cab191a454"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "688c4cf94166252aa20ef2b1a8f9dd84d7b7d48c996faa3b67a409402a625174a7bbbb88cccf786fc5557262a37eaabb"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.1?type=jar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/Kotlin/kotlinx.coroutines"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.8.1?type=pom",
+            "group": "org.jetbrains.kotlinx",
+            "name": "kotlinx-coroutines-core",
+            "version": "1.8.1",
+            "description": "Coroutines support libraries for Kotlin",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.8.1?type=pom",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/Kotlin/kotlinx.coroutines"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "true"
+                }
+            ],
+            "scope": "excluded"
+        },
+        {
+            "type": "library",
+            "bom-ref": "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+            "group": "org.jetbrains",
+            "name": "annotations",
+            "version": "13.0",
+            "description": "A set of annotations used for code inspection support and code documentation.",
+            "hashes": [
+                {
+                    "alg": "MD5",
+                    "content": "f4fb462172517b46b6cd90003508515a"
+                },
+                {
+                    "alg": "SHA-1",
+                    "content": "919f0dfe192fb4e063e7dacadee7f8bb9a2672a9"
+                },
+                {
+                    "alg": "SHA-256",
+                    "content": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                {
+                    "alg": "SHA-512",
+                    "content": "5622d0ffe410e7272e2bb9fae1006caedeb86d0c62d2d9f3929a3b3cdcdef1963218fcf0cede82e95ef9f4da3ed4a173fa055ee6e4038886376181e0423e02ff"
+                },
+                {
+                    "alg": "SHA3-256",
+                    "content": "b4a80ea81c4bc7e364e07981465f547e8ed83031806eaf3b97dfb38f894f5b6f"
+                },
+                {
+                    "alg": "SHA3-512",
+                    "content": "15b23bce818b4399b334dd632eb85de5a1b70c47fb9260561e70b1f726211c83bddbc957f3b4c32a1d8c687f9bc6c38d0a638c731cb5daf5b619aa725d6050c2"
+                },
+                {
+                    "alg": "SHA-384",
+                    "content": "6bcde3a6e471d416522e6288474bc4f9115e2e8abf8ce5d300829bee4aa98dff73be7d8c6f0607f3d6d423c7f5abbf90"
+                },
+                {
+                    "alg": "SHA3-384",
+                    "content": "f4d5a5d5a76b24c4751c8c52f2879b097d2430c3571c59b4630e8c871c9bdb08e24e803a14c24fc8d3378417f29b7244"
+                }
+            ],
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ],
+            "purl": "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+            "modified": false,
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "http://oss.sonatype.org/service/local/staging/deploy/maven2/"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/JetBrains/intellij-community"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:maven:package:test",
+                    "value": "false"
+                }
+            ],
+            "scope": "required"
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "pkg:maven/androidx.annotation/annotation-jvm@1.7.0?type=jar",
+            "dependsOn": [
+                "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom",
+            "dependsOn": [
+                "pkg:maven/androidx.annotation/annotation-jvm@1.7.0?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.2.0?type=jar",
+            "dependsOn": [
+                "pkg:maven/androidx.concurrent/concurrent-futures@1.2.0?type=jar",
+                "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.8.1?type=pom",
+                "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.concurrent/concurrent-futures@1.2.0?type=jar",
+            "dependsOn": [
+                "pkg:maven/com.google.guava/listenablefuture@1.0?type=jar",
+                "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.lifecycle/lifecycle-common@2.3.1?type=jar",
+            "dependsOn": [
+                "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.test.ext/junit@1.3.0?type=aar",
+            "dependsOn": [
+                "pkg:maven/androidx.test/core@1.7.0?type=aar",
+                "pkg:maven/junit/junit@4.13.2?type=jar",
+                "pkg:maven/androidx.test.services/storage@1.6.0?type=aar",
+                "pkg:maven/androidx.test/monitor@1.8.0?type=aar",
+                "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom",
+                "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.test.services/storage@1.6.0?type=aar",
+            "dependsOn": [
+                "pkg:maven/androidx.test/monitor@1.8.0?type=aar",
+                "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.test/core@1.7.0?type=aar",
+            "dependsOn": [
+                "pkg:maven/androidx.tracing/tracing@1.1.0?type=aar",
+                "pkg:maven/com.google.guava/listenablefuture@1.0?type=jar",
+                "pkg:maven/androidx.test/monitor@1.8.0?type=aar",
+                "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom",
+                "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.1?type=jar",
+                "pkg:maven/androidx.lifecycle/lifecycle-common@2.3.1?type=jar",
+                "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar",
+                "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.2.0?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.test/monitor@1.8.0?type=aar",
+            "dependsOn": [
+                "pkg:maven/androidx.tracing/tracing@1.1.0?type=aar",
+                "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom",
+                "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.test/runner@1.7.0?type=aar",
+            "dependsOn": [
+                "pkg:maven/junit/junit@4.13.2?type=jar",
+                "pkg:maven/androidx.test.services/storage@1.6.0?type=aar",
+                "pkg:maven/androidx.tracing/tracing@1.1.0?type=aar",
+                "pkg:maven/androidx.test/monitor@1.8.0?type=aar",
+                "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom"
+            ]
+        },
+        {
+            "ref": "pkg:maven/androidx.tracing/tracing@1.1.0?type=aar",
+            "dependsOn": [
+                "pkg:maven/androidx.annotation/annotation@1.7.0?type=pom"
+            ]
+        },
+        {
+            "ref": "pkg:maven/com.google.guava/listenablefuture@1.0?type=jar",
+            "dependsOn": [
+                
+            ]
+        },
+        {
+            "ref": "pkg:maven/junit/junit@4.13.2?type=jar",
+            "dependsOn": [
+                "pkg:maven/org.hamcrest/hamcrest-core@1.3?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/org.hamcrest/hamcrest-core@1.3?type=jar",
+            "dependsOn": [
+                
+            ]
+        },
+        {
+            "ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar",
+            "dependsOn": [
+                "pkg:maven/org.jetbrains/annotations@13.0?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.8.1?type=pom",
+            "dependsOn": [
+                
+            ]
+        },
+        {
+            "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.1?type=jar",
+            "dependsOn": [
+                "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.8.1?type=pom",
+                "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+                "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.8.1?type=pom",
+            "dependsOn": [
+                "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.1?type=jar"
+            ]
+        },
+        {
+            "ref": "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+            "dependsOn": [
+                
+            ]
+        },
+        {
+            "ref": "pkg:maven/uk.damiendye/clean-android-launcher@0.1.0?project_path=%3Aapp",
+            "dependsOn": [
+                "pkg:maven/androidx.test/core@1.7.0?type=aar",
+                "pkg:maven/junit/junit@4.13.2?type=jar",
+                "pkg:maven/androidx.test/runner@1.7.0?type=aar",
+                "pkg:maven/androidx.test.ext/junit@1.3.0?type=aar",
+                "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10?type=jar"
+            ]
+        }
+    ]
+}
