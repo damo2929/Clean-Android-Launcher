@@ -2,10 +2,24 @@
 import com.android.build.api.artifact.SingleArtifact
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.cyclonedx)
+}
+
+val appVersion = "0.9-RC1"
+
+// The release key is kept outside the project (DESIGN.md section 6). Without it, release builds are left unsigned.
+val signing: Properties? = file(
+    System.getenv("LAUNCHER_SIGNING")
+        ?: "${System.getProperty("user.home")}/.config/clean-android-launcher/signing.properties",
+).takeIf { it.isFile }?.let { settings ->
+    Properties().apply {
+        settings.inputStream().use(::load)
+        setProperty("storeFile", settings.resolveSibling(getProperty("storeFile")).path)
+    }
 }
 
 android {
@@ -16,13 +30,25 @@ android {
         applicationId = "uk.damiendye.launcher"
         minSdk = 31 // Android 12: the last 6 years of releases (REQUIREMENTS.md N11).
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2 // One higher for every release, or Android refuses the update.
+        versionName = appVersion
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        signing?.let { key ->
+            create("release") {
+                storeFile = file(key.getProperty("storeFile"))
+                storePassword = key.getProperty("storePassword")
+                keyAlias = key.getProperty("keyAlias")
+                keyPassword = key.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -96,7 +122,7 @@ tasks.named<org.cyclonedx.gradle.CyclonedxDirectTask>("cyclonedxDirectBom") {
     projectType.set(org.cyclonedx.model.Component.Type.APPLICATION)
     componentGroup.set("uk.damiendye")
     componentName.set("clean-android-launcher")
-    componentVersion.set("0.1.0")
+    componentVersion.set(appVersion)
     includeBomSerialNumber.set(false)
     includeLicenseText.set(false)
 }

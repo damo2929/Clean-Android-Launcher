@@ -1,4 +1,4 @@
-# Checkpoint: session 1 (2026-12-24): 0.1.0, public on GitHub under GPLv2
+# Checkpoint: session 1 (2026-12-24): 0.9-RC1 released on GitHub under GPLv2
 
 > Read this first when resuming. Then read [REQUIREMENTS.md](REQUIREMENTS.md) and [DESIGN.md](DESIGN.md) (the source of truth).
 
@@ -11,7 +11,7 @@
 - **Android versions** (N11, decided by the owner on 2026-12-24): the last 6 years, so Android 12 (API 31) and newer. The code for older versions was removed, including a theme bug seen on Android 11. Installed on the phone at 17:37 on 2026-12-24. **The phone does not have the two fixes made after that** (removed work profiles, and Settings reopening the default-home screen). Lint has no errors.
 - **Widget resizing** (F8, F31 to F33, 2026-12-24): hold a widget, then drag its handles or use the buttons. Tried on the emulator with real Clock and Calendar widgets. Installed on the phone on 2026-12-24 as an update over the first version.
 - **Letters in the app list** (F34 to F38, 2026-12-24): headings and a letter strip, tried on the emulator. Installed on the phone on 2026-12-24 as an update; it opened and ran there.
-- **Release APK:** about 119 KB unsigned, against a 1 MB limit. It was 83 KB before Android 12 became the minimum: from then on the build stores the code uncompressed, so Android can run it straight from the APK. There is no release signing key yet.
+- **Release APK:** about 119 KB unsigned, against a 1 MB limit. It was 83 KB before Android 12 became the minimum: from then on the build stores the code uncompressed, so Android can run it straight from the APK. Releases are signed with the key in `~/.config/clean-android-launcher/` on the owner's PC, which **must be backed up**.
 
 Measured with the release build **before widget resizing and the letters were added**; not measured again since:
 
@@ -92,7 +92,7 @@ adb -s <phone id> install -r /tmp/launcher.apk
 
 ## 6. Waiting for the owner
 
-- Put the build with the two fixes on the phone?
+- Put 0.9-RC1 on the phone? The phone's copy is signed with the PC's debug key, so Android will refuse 0.9-RC1 as an update. It has to be uninstalled first, which clears the layout.
 - Unlock the phone, press Home, and confirm that Launcher opens with the widgets and shortcuts intact.
 - Is GPLv2 only right, or "version 2 or later"? Kotlin's library uses Apache 2.0, which the FSF says is not compatible with GPLv2 alone.
 - Delete the Android 8.0 and 11 emulators and images (`launcher-test-26`, `launcher-test-30`, about 8 GB)? They are no longer needed.

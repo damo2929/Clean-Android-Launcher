@@ -1,6 +1,6 @@
 # Launcher: design
 
-Status: version 0.1.0, 2026-12-24. Implements [REQUIREMENTS.md](REQUIREMENTS.md).
+Status: version 0.9-RC1, 2026-12-24. Implements [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## 1. Technology choices (driven by N1, N8, N9)
 
@@ -98,3 +98,12 @@ Phone, messages, browser and camera are found by resolving their standard intent
 ## 5. Tests
 
 Tests were written before the code. See [TESTING.md](TESTING.md) for all of them, what they cover, and what is not tested.
+
+## 6. Releases
+
+1. Set `appVersion` and raise `versionCode` in `app/build.gradle.kts`, and run `./gradlew updateSbom`.
+2. Run `./gradlew check` and the Android tests ([TESTING.md](TESTING.md)), then commit.
+3. Run `./gradlew assembleRelease` on the clean commit and try that exact APK on an emulator.
+4. Tag the commit `v<version>`, and publish the APK, its SHA-256 checksum and the SBOM on GitHub. Release candidates are marked as pre-releases.
+
+**Signing.** Android only installs an update that is signed with the same key as the version before it. The key is therefore never in this repository, and losing it would mean every user has to uninstall before updating. The build looks for `~/.config/clean-android-launcher/signing.properties`, or the file named by `LAUNCHER_SIGNING`. Without it the release APK is unsigned, and everything else still works.

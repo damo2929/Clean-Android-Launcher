@@ -17,9 +17,15 @@ A phone or tablet with **Android 12 or newer**.
 
 ## Installing it
 
-There is no ready-made download yet, so for now you need to [build it yourself](#building-it-yourself).
+> **This is a release candidate**, version 0.9-RC1. It is meant for trying out before version 1.0.
 
-Once it is installed:
+1. On your phone, open the [Releases page](https://github.com/damo2929/Clean-Android-Launcher/releases) and download the file ending in **.apk**.
+2. Open the file. Android may ask you to allow installing apps from your browser.
+3. Tap **Install**.
+
+You can also [build it yourself](#building-it-yourself).
+
+Then make it your home screen:
 
 1. Open **Launcher settings** from your list of apps.
 2. Tap **Choose the default home app**.
