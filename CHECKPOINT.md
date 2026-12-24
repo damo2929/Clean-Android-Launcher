@@ -1,4 +1,4 @@
-# Checkpoint: session 1 (2026-12-24): 0.9-RC1 on GitHub and on Google Play internal testing
+# Checkpoint: session 1 (2026-12-24): 0.9-RC2 on GitHub and on Google Play internal testing
 
 > Read this first when resuming. Then read [REQUIREMENTS.md](REQUIREMENTS.md) and [DESIGN.md](DESIGN.md) (the source of truth).
 
@@ -6,15 +6,15 @@
 
 - **Stage:** every functional requirement is implemented. It runs on Android 12 and Android 16 emulators and on the owner's phone (OPPO CPH2791, Android 17).
 - **Repo:** `git@github.com:damo2929/Clean-Android-Launcher.git` (public), branch `main`.
-- **GitHub:** 0.9-RC1 is published as a pre-release. Checked without signing in: it downloads, matches its checksums and installs on a clean Android 16 emulator, and a fresh clone builds without the key.
-- **Google Play:** 0.9-RC1 (`versionCode` 2) has been on **internal testing** since 2026-12-24 18:52, by invitation only. Nobody has installed it from Play yet. The package name is registered to the owner. Play signs with the same key as GitHub, and automatic protection is off (owner's decision), so both versions carry the same code. **Never let Google generate or change the key**, and raise `versionCode` for every upload.
+- **GitHub:** 0.9-RC1 and 0.9-RC2 are published as pre-releases. 0.9-RC2 installs over 0.9-RC1. For 0.9-RC1: Checked without signing in: it downloads, matches its checksums and installs on a clean Android 16 emulator, and a fresh clone builds without the key.
+- **Google Play:** **Internal testing**, by invitation only: 0.9-RC1 (`versionCode` 2) from 2026-12-24 18:52, and 0.9-RC2 (`versionCode` 3) from 19:22. Nobody has installed it from Play yet. The package name is registered to the owner. Play signs with the same key as GitHub, and automatic protection is off (owner's decision), so both versions carry the same code. **Never let Google generate or change the key**, and raise `versionCode` for every upload.
 - **Not in this public repository:** developer account details, Play Console links, the tester link, testers' names and email addresses, and keys.
 - **Tests:** 86 unit tests and 45 Android tests pass, the Android tests on both Android 12 and 16. See [TESTING.md](TESTING.md).
 - **Dependencies:** listed in [DEPENDENCIES.md](DEPENDENCIES.md) and `sbom.cdx.json`. Run `./gradlew updateSbom` after changing one.
 - **Android versions** (N11, decided by the owner on 2026-12-24): the last 6 years, so Android 12 (API 31) and newer. The code for older versions was removed, including a theme bug seen on Android 11. Installed on the phone at 17:37 on 2026-12-24. **The phone does not have the two fixes made after that** (removed work profiles, and Settings reopening the default-home screen). Lint has no errors.
 - **Widget resizing** (F8, F31 to F33, 2026-12-24): hold a widget, then drag its handles or use the buttons. Tried on the emulator with real Clock and Calendar widgets. Installed on the phone on 2026-12-24 as an update over the first version.
 - **Letters in the app list** (F34 to F38, 2026-12-24): headings and a letter strip, tried on the emulator. Installed on the phone on 2026-12-24 as an update; it opened and ran there.
-- **Swipe up to open the app list** (F40, F41, 2026-12-24): done and tested on Android 12 and 16 emulators. **Not in 0.9-RC1**, so it needs a new release with a higher `versionCode`.
+- **Swipe up to open the app list** (F40, F41, 2026-12-24): done and tested on Android 12 and 16 emulators. Released in 0.9-RC2.
 - **Release APK:** about 127 KB signed, against a 1 MB limit. It was 83 KB before Android 12 became the minimum: from then on the build stores the code uncompressed, so Android can run it straight from the APK. Releases are signed with the key in `~/.config/clean-android-launcher/` on the owner's PC. It is backed up in a private repository of the owner's, and the copy there was compared and is identical.
 
 Measured with the release build **before widget resizing and the letters were added**; not measured again since:
@@ -82,12 +82,12 @@ Release builds are signed automatically (DESIGN.md section 6): `./gradlew assemb
 
 - Just after the emulator starts, Android can take 10 seconds to report an app change, so `reportsAppChanges` waits up to 60.
 - The Android tests clear the launcher's saved settings, so don't run them on a phone in daily use.
-- The `launcher-test` emulator was left open in a window for the owner on 2026-12-24, with the signed 0.9-RC1. It may be in use, so don't run the tests on it without checking.
+- The `launcher-test` emulator was left open in a window for the owner on 2026-12-24, with the signed 0.9-RC2. The Back and Home buttons beside an emulator window only work with `hw.keyboard = yes` in its `config.ini`. It may be in use, so don't run the tests on it without checking.
 - `auto-bench` is the AutoNavAlerts emulator. Leave it alone.
 
 ## 6. Waiting for the owner
 
-- **Next: install 0.9-RC1 from Google Play on the phone**, as the first tester. The copy there now is signed with the PC's debug key, so it has to be uninstalled first, which clears the layout. Then check that it installs, opens, and that widgets can be added and resized.
+- **Next: install 0.9-RC2 from Google Play on the phone**, as the first tester. The copy there now is signed with the PC's debug key, so it has to be uninstalled first, which clears the layout. Then check that it installs, opens, and that widgets can be added and resized.
 - Going public on Play: finish the app setup (store listing, privacy policy, content forms), run a closed test, then apply for production access. Probably 12 testers for 14 days, not confirmed in the account.
 - Declare the trader status in Play Console by February 2027. Only the owner can do this.
 - Is GPLv2 only right, or "version 2 or later"? Kotlin's library uses Apache 2.0, which the FSF says is not compatible with GPLv2 alone.
