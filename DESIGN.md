@@ -1,6 +1,6 @@
 # Launcher: design
 
-Status: version 0.9-RC1, 2026-12-24. Implements [REQUIREMENTS.md](REQUIREMENTS.md).
+Status: version 0.9-RC2, 2026-12-24. Implements [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## 1. Technology choices (driven by N1, N8, N9)
 

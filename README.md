@@ -17,7 +17,7 @@ A phone or tablet with **Android 12 or newer**.
 
 ## Installing it
 
-> **This is a release candidate**, version 0.9-RC1. It is meant for trying out before version 1.0.
+> **This is a release candidate**, version 0.9-RC2. It is meant for trying out before version 1.0.
 
 1. On your phone, open the [Releases page](https://github.com/damo2929/Clean-Android-Launcher/releases) and download the file ending in **.apk**.
 2. Open the file. Android may ask you to allow installing apps from your browser.

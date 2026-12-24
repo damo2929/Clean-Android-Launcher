@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.cyclonedx)
 }
 
-val appVersion = "0.9-RC1"
+val appVersion = "0.9-RC2"
 
 // The release key is kept outside the project (DESIGN.md section 6). Without it, release builds are left unsigned.
 val signing: Properties? = file(
@@ -30,7 +30,7 @@ android {
         applicationId = "uk.damiendye.launcher"
         minSdk = 31 // Android 12: the last 6 years of releases (REQUIREMENTS.md N11).
         targetSdk = 36
-        versionCode = 2 // One higher for every release, or Android refuses the update.
+        versionCode = 3 // One higher for every release, or Android refuses the update.
         versionName = appVersion
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -15,11 +15,11 @@
         },
         "component": {
             "type": "application",
-            "bom-ref": "pkg:maven/uk.damiendye/clean-android-launcher@0.9-RC1?project_path=%3Aapp",
+            "bom-ref": "pkg:maven/uk.damiendye/clean-android-launcher@0.9-RC2?project_path=%3Aapp",
             "group": "uk.damiendye",
             "name": "clean-android-launcher",
-            "version": "0.9-RC1",
-            "purl": "pkg:maven/uk.damiendye/clean-android-launcher@0.9-RC1?project_path=%3Aapp",
+            "version": "0.9-RC2",
+            "purl": "pkg:maven/uk.damiendye/clean-android-launcher@0.9-RC2?project_path=%3Aapp",
             "modified": false,
             "externalReferences": [
                 {
@@ -1294,7 +1294,7 @@
             ]
         },
         {
-            "ref": "pkg:maven/uk.damiendye/clean-android-launcher@0.9-RC1?project_path=%3Aapp",
+            "ref": "pkg:maven/uk.damiendye/clean-android-launcher@0.9-RC2?project_path=%3Aapp",
             "dependsOn": [
                 "pkg:maven/androidx.test/core@1.7.0?type=aar",
                 "pkg:maven/junit/junit@4.13.2?type=jar",
