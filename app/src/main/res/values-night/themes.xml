@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep in step with the other themes.xml: only the parents and colours differ. -->
+<resources>
+    <style name="Theme.Launcher" parent="android:Theme.Material.NoActionBar">
+        <item name="surface">#FF121316</item>
+        <item name="onSurface">#FFE4E2E6</item>
+        <item name="tile">#FF2C2D33</item>
+        <item name="pressed">#33BAC3FF</item>
+        <item name="accent">#FFBAC3FF</item>
+        <item name="onAccent">#FF08218A</item>
+        <item name="android:colorAccent">?attr/accent</item>
+        <item name="android:windowBackground">?attr/surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- No animations (N1). -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:selectableItemBackground">@drawable/pressed</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/pressed</item>
+        <item name="android:alertDialogTheme">@style/Theme.Launcher.Dialog</item>
+    </style>
+
+    <!-- The wallpaper shows through (F2). -->
+    <style name="Theme.Launcher.Home">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+    </style>
+
+    <style name="Theme.Launcher.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:selectableItemBackground">@drawable/pressed</item>
+        <item name="android:listChoiceBackgroundIndicator">@drawable/pressed</item>
+    </style>
+</resources>

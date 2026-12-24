@@ -1,0 +1,98 @@
+# Checkpoint: session 1 (2026-12-24, saved 17:40): supports Android 12 to 17, and that version is on the owner's phone
+
+> Read this first when resuming. Then read [REQUIREMENTS.md](REQUIREMENTS.md) and [DESIGN.md](DESIGN.md) (the source of truth).
+
+## 1. Where things stand
+
+- **Stage:** every functional requirement is implemented. It runs on Android 12 and Android 16 emulators and on the owner's phone (OPPO CPH2791, Android 17).
+- **Repo:** `git@github.com:damo2929/Clean-Android-Launcher.git` (public), branch `main`.
+- **Tests:** 77 unit tests and 37 Android tests pass, the Android tests on both Android 12 and 16.
+- **Android versions** (N11, decided by the owner on 2026-12-24): the last 6 years, so Android 12 (API 31) and newer. The code for older versions was removed, including a theme bug seen on Android 11. Installed on the phone at 17:37 on 2026-12-24. Lint has no errors.
+- **Widget resizing** (F8, F31 to F33, 2026-12-24): hold a widget, then drag its handles or use the buttons. Tried on the emulator with real Clock and Calendar widgets. Installed on the phone on 2026-12-24 as an update over the first version.
+- **Letters in the app list** (F34 to F38, 2026-12-24): headings and a letter strip, tried on the emulator. Installed on the phone on 2026-12-24 as an update; it opened and ran there.
+- **Release APK:** about 119 KB unsigned, against a 1 MB limit. It was 83 KB before Android 12 became the minimum: from then on the build stores the code uncompressed, so Android can run it straight from the APK. There is no release signing key yet.
+
+Measured with the release build **before widget resizing and the letters were added**; not measured again since:
+
+| | Target (N7) | Owner's phone | Emulator |
+|---|---|---|---|
+| Cold start | under 400 ms | 125 to 169 ms (116 to 135 ms after `cmd package compile`) | 355 to 382 ms |
+| Warm start | under 150 ms | 27 to 38 ms | 23 to 33 ms |
+| Scrolling the app list, first time | no dropped frames | 1 of 110 and 2 of 100 frames late | not measured |
+| Scrolling the app list, again | no dropped frames | 0 late | not measured |
+| Processor time while hidden for 30 s | none | not measured | none measurable |
+
+**On the phone:** the release build from 2026-12-24, signed with this PC's debug key (`~/.android/debug.keystore`), so an update must use the same key. The owner asked for it to be the default home app, and it was set through adb on 2026-12-24. No crashes were logged. Don't run `connectedDebugAndroidTest` with the phone plugged in: it wipes the launcher's settings and uninstalls it.
+
+## 2. Checked by hand on the emulator
+
+- Widgets: permission refused, setup cancelled, setup finished, two widgets.
+- Widget resizing: dragging the corner and side handles, the narrower, wider and taller buttons, a clock and a calendar side by side, tapping a widget to open its app, sizes kept after a restart.
+- The launcher killed while a widget's setup screen was open: the widget was still added.
+- A real reboot: widgets and shortcuts were kept.
+- Shortcuts: defaults, add, replace, move. Removed when the app is uninstalled, both while the launcher is running and while it is not.
+- Light, dark and follow device, 7 columns, landscape, search, launching, App info.
+- Adding and removing a work profile.
+- Letters: tapping and sliding along the strip, search, the shortcut chooser, 8 columns, dark, landscape.
+
+## 2a. Changed on the owner's phone
+
+- **10-second unlock on the phone (2026-12-24): worked around with a phone setting.** At 17:34 `animator_duration_scale` was set from 1.0 to 0 over adb, with the owner's agreement. OPPO's launcher then answered no, and the next two unlocks into Launcher took 0.07 s each. Undo with `adb -s <phone id> shell settings put global animator_duration_scale 1`. Watch for it coming back, for example after a restart or an OPPO update. Background: On 2 of 3 unlocks with Launcher in front, Android logged `goingAwayTimeout` 10.5 s after the unlock. Launcher had resumed and drawn within 30 ms. OPPO's lock screen plays its unlock animation together with OPPO's own launcher (`LauncherOneShot` in the log), even when that is not the default home app. That animation timed out and the lock screen then waited for Android's 10-second limit. Neither of the 2 unlocks into OPPO's launcher did this. At least the 17:30 one was a fingerprint unlock. Each time the phone sleeps, OPPO's lock screen asks OPPO's launcher whether it can play the animation (`ask_launcher_oneshot`), and it said yes at 17:32 with Launcher as the default. Messages inside OPPO's launcher list what makes it say no, including `Animators disabled`, `hasClockView=false` (probably: no clock widget on OPPO's own home screen) and `isPowerSaveMode`. Setting the animator speed to 0 is the workaround in use. Removing the clock widget from OPPO's home screen might also work, but is untested. Nothing on that list is something Launcher itself can control. The phone has not been restarted since Launcher became the default. Don't disable OPPO's launcher: it also provides recent apps and gestures.
+
+## 3. Not checked yet
+
+- **Known bug:** a work profile that is paused and then removed leaves its apps and shortcuts behind. See [TESTING.md](TESTING.md).
+- **Android 13, 14 and 15.** Not run. Android 12 and 16 are tested, and the phone has 17.
+- **The newest build opening on the phone.** It was installed at 17:37 while the phone was locked. Installing always closes Launcher, so OPPO's home screen may show until Home is pressed. The build before it (with the letters) did open and run there.
+- **Resizing on the phone.** The version with resizing (installed 16:58) opened there without a crash, but nobody has resized a widget on it yet. Watch for the Back gesture getting in the way at the right-hand edge.
+- Everyday use on the phone: the Back gesture, theme switching and battery use. Only start-up and scrolling were measured there.
+- The unlock workaround (section 2a) after a phone restart, and with the newest build. It has been seen working on two unlocks.
+- The occasional late frame on the first scroll, probably icons still being drawn. Not investigated.
+- The "Uninstall" menu item, "Widget unavailable" placeholder, pausing a work profile, tablets, large font sizes, TalkBack.
+
+## 4. Decisions
+
+From the owner: speed, small storage and battery first; no animations; follow device/light/dark; icons per row in Settings; user-defined shortcuts; resizable widgets; app list grouped by starting letter, with **headings and a letter strip** (chosen on 2026-12-24 from three options; F34 to F38); Android releases of the last 6 years; documents, then tests, then code.
+
+Assumed from the recommendations, **not explicitly confirmed by the owner** (marked [ASSUMED] in the documents): separate app list, no touch ripple, search, work-profile apps, wallpaper colours, up to 5 shortcuts.
+
+## 5. Building on this PC
+
+`java` is not on the PATH, so set `JAVA_HOME` first:
+
+```
+export JAVA_HOME=~/.local/jdk/jdk-21.0.12.1+1
+~/Android/Sdk/emulator/emulator -avd launcher-test &   # the launcher's own emulator, Android 16
+#   launcher-test-31 is Android 12. Test on both.
+./gradlew testDebugUnitTest          # unit tests
+# Android tests, on the emulator only (gradlew connectedDebugAndroidTest and installDebug use EVERY connected device):
+./gradlew assembleDebug assembleDebugAndroidTest
+export ANDROID_SERIAL=emulator-5554
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w uk.damiendye.launcher.test/androidx.test.runner.AndroidJUnitRunner
+./gradlew sizeBudgetCheck            # release APK must be 1 MB or less
+```
+
+To update the phone (keeps the layout and settings; ask the owner first):
+
+```
+export PATH=$JAVA_HOME/bin:$PATH     # apksigner needs java
+./gradlew assembleRelease
+~/Android/Sdk/build-tools/36.0.0/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android \
+  --out /tmp/launcher.apk app/build/outputs/apk/release/app-release-unsigned.apk
+adb devices                          # find the phone's id
+adb -s <phone id> install -r /tmp/launcher.apk
+```
+
+- Just after the emulator starts, Android can take 10 seconds to report an app change, so `reportsAppChanges` waits up to 60.
+- The Android tests clear the launcher's saved settings, so don't run them on a phone in daily use.
+- The `launcher-test` emulator was left open in a window for the owner on 2026-12-24, with the Android 12+ debug build. It may be in use, so don't run the tests on it without checking.
+- `auto-bench` is the AutoNavAlerts emulator. Leave it alone.
+
+## 6. Waiting for the owner
+
+- Unlock the phone, press Home, and confirm that Launcher opens with the widgets and shortcuts intact.
+- Is GPLv2 only right, or "version 2 or later"? Kotlin's library uses Apache 2.0, which the FSF says is not compatible with GPLv2 alone.
+- Delete the Android 8.0 and 11 emulators and images (`launcher-test-26`, `launcher-test-30`, about 8 GB)? They are no longer needed.
+- Are the [ASSUMED] choices in section 4 all right?

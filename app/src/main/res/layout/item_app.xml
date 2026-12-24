@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One TextView per app, icon included, to keep scrolling cheap. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:drawablePadding="6dp"
+    android:ellipsize="end"
+    android:gravity="center_horizontal"
+    android:maxLines="1"
+    android:paddingHorizontal="2dp"
+    android:paddingVertical="10dp"
+    android:textColor="?attr/onSurface"
+    android:textSize="12sp" />

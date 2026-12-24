@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The searchable app grid: the app list on the home screen, and the app chooser for shortcuts. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/surface"
+    android:clickable="true"
+    android:orientation="vertical">
+
+    <EditText
+        android:id="@+id/app_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        android:background="@drawable/tile"
+        android:hint="@string/apps_search"
+        android:imeOptions="actionGo|flagNoExtractUi"
+        android:importantForAutofill="no"
+        android:inputType="textNoSuggestions"
+        android:minHeight="48dp"
+        android:paddingHorizontal="20dp"
+        android:textColor="?attr/onSurface"
+        android:textSize="16sp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <GridView
+                android:id="@+id/app_grid"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:listSelector="@drawable/pressed"
+                android:overScrollMode="never"
+                android:paddingStart="8dp"
+                android:paddingEnd="0dp"
+                android:scrollbars="none"
+                android:stretchMode="columnWidth" />
+
+            <uk.damiendye.launcher.ui.LetterStrip
+                android:id="@+id/letter_strip"
+                android:layout_width="32dp"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/app_none"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/apps_none"
+            android:textColor="?attr/onSurface"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

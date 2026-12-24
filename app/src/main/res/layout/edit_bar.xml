@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Acts on the selected widget while editing. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/surface"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/move_earlier"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/pressed"
+            android:contentDescription="@string/widget_move_earlier"
+            android:src="@drawable/ic_arrow_up"
+            android:stateListAnimator="@null"
+            android:tint="?attr/onSurface" />
+
+        <ImageButton
+            android:id="@+id/move_later"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/pressed"
+            android:contentDescription="@string/widget_move_later"
+            android:src="@drawable/ic_arrow_down"
+            android:stateListAnimator="@null"
+            android:tint="?attr/onSurface" />
+
+        <ImageButton
+            android:id="@+id/narrower"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/pressed"
+            android:contentDescription="@string/widget_narrower"
+            android:src="@drawable/ic_narrower"
+            android:stateListAnimator="@null"
+            android:tint="?attr/onSurface" />
+
+        <ImageButton
+            android:id="@+id/wider"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/pressed"
+            android:contentDescription="@string/widget_wider"
+            android:src="@drawable/ic_wider"
+            android:stateListAnimator="@null"
+            android:tint="?attr/onSurface" />
+
+        <ImageButton
+            android:id="@+id/shorter"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/pressed"
+            android:contentDescription="@string/widget_shorter"
+            android:src="@drawable/ic_shorter"
+            android:stateListAnimator="@null"
+            android:tint="?attr/onSurface" />
+
+        <ImageButton
+            android:id="@+id/taller"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/pressed"
+            android:contentDescription="@string/widget_taller"
+            android:src="@drawable/ic_taller"
+            android:stateListAnimator="@null"
+            android:tint="?attr/onSurface" />
+
+        <ImageButton
+            android:id="@+id/remove"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/pressed"
+            android:contentDescription="@string/widget_remove"
+            android:src="@drawable/ic_delete"
+            android:stateListAnimator="@null"
+            android:tint="?attr/onSurface" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/done_button"
+        style="@style/Tile"
+        android:layout_width="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="8dp"
+        android:text="@string/home_done" />
+</LinearLayout>
