@@ -1,4 +1,4 @@
-# Checkpoint: session 1 (2026-12-24): 0.9-RC2 on GitHub and on Google Play internal testing
+# Checkpoint: session 1 (2026-12-24): 0.9-RC2 on GitHub and Google Play, and on the owner's phone from Play
 
 > Read this first when resuming. Then read [REQUIREMENTS.md](REQUIREMENTS.md) and [DESIGN.md](DESIGN.md) (the source of truth).
 
@@ -7,13 +7,13 @@
 - **Stage:** every functional requirement is implemented. It runs on Android 12 and Android 16 emulators and on the owner's phone (OPPO CPH2791, Android 17).
 - **Repo:** `git@github.com:damo2929/Clean-Android-Launcher.git` (public), branch `main`.
 - **GitHub:** 0.9-RC1 and 0.9-RC2 are published as pre-releases. 0.9-RC2 installs over 0.9-RC1. For 0.9-RC1: Checked without signing in: it downloads, matches its checksums and installs on a clean Android 16 emulator, and a fresh clone builds without the key.
-- **Google Play:** **Internal testing**, by invitation only: 0.9-RC1 (`versionCode` 2) from 2026-12-24 18:52, and 0.9-RC2 (`versionCode` 3) from 19:22. Nobody has installed it from Play yet. The package name is registered to the owner. Play signs with the same key as GitHub, and automatic protection is off (owner's decision), so both versions carry the same code. **Never let Google generate or change the key**, and raise `versionCode` for every upload.
+- **Google Play:** **Internal testing**, by invitation only: 0.9-RC1 (`versionCode` 2) from 2026-12-24 18:52, and 0.9-RC2 (`versionCode` 3) from 19:22. Installed from Play on the owner's phone at 19:29: 0.9-RC2, with the same key as the GitHub release, set as the default home app, no crashes. A second tester has been added and has not been heard from yet. The package name is registered to the owner. Play signs with the same key as GitHub, and automatic protection is off (owner's decision), so both versions carry the same code. **Never let Google generate or change the key**, and raise `versionCode` for every upload.
 - **Not in this public repository:** developer account details, Play Console links, the tester link, testers' names and email addresses, and keys.
 - **Tests:** 86 unit tests and 45 Android tests pass, the Android tests on both Android 12 and 16. See [TESTING.md](TESTING.md).
 - **Dependencies:** listed in [DEPENDENCIES.md](DEPENDENCIES.md) and `sbom.cdx.json`. Run `./gradlew updateSbom` after changing one.
-- **Android versions** (N11, decided by the owner on 2026-12-24): the last 6 years, so Android 12 (API 31) and newer. The code for older versions was removed, including a theme bug seen on Android 11. Installed on the phone at 17:37 on 2026-12-24. **The phone does not have the two fixes made after that** (removed work profiles, and Settings reopening the default-home screen). Lint has no errors.
-- **Widget resizing** (F8, F31 to F33, 2026-12-24): hold a widget, then drag its handles or use the buttons. Tried on the emulator with real Clock and Calendar widgets. Installed on the phone on 2026-12-24 as an update over the first version.
-- **Letters in the app list** (F34 to F38, 2026-12-24): headings and a letter strip, tried on the emulator. Installed on the phone on 2026-12-24 as an update; it opened and ran there.
+- **Android versions** (N11, decided by the owner on 2026-12-24): the last 6 years, so Android 12 (API 31) and newer. The code for older versions was removed, including a theme bug seen on Android 11. Lint has no errors.
+- **Widget resizing** (F8, F31 to F33, 2026-12-24): hold a widget, then drag its handles or use the buttons. Tried on the emulator with real Clock and Calendar widgets.
+- **Letters in the app list** (F34 to F38, 2026-12-24): headings and a letter strip, tried on the emulator.
 - **Swipe up to open the app list** (F40, F41, 2026-12-24): done and tested on Android 12 and 16 emulators. Released in 0.9-RC2.
 - **Release APK:** about 127 KB signed, against a 1 MB limit. It was 83 KB before Android 12 became the minimum: from then on the build stores the code uncompressed, so Android can run it straight from the APK. Releases are signed with the key in `~/.config/clean-android-launcher/` on the owner's PC. It is backed up in a private repository of the owner's, and the copy there was compared and is identical.
 
@@ -27,7 +27,7 @@ Measured with the release build **before widget resizing and the letters were ad
 | Scrolling the app list, again | no dropped frames | 0 late | not measured |
 | Processor time while hidden for 30 s | none | not measured | none measurable |
 
-**On the phone:** the release build from 2026-12-24, signed with this PC's debug key (`~/.android/debug.keystore`), so an update must use the same key. The owner asked for it to be the default home app, and it was set through adb on 2026-12-24. No crashes were logged. Don't run `connectedDebugAndroidTest` with the phone plugged in: it wipes the launcher's settings and uninstalls it.
+**On the phone:** 0.9-RC2 from Google Play. The old copy, signed with the PC's debug key, was uninstalled first with the owner's agreement, because Android will not replace an app signed with another key. Its layout went with it. Updates now come through Play. Never run `connectedDebugAndroidTest`, `installDebug` or a debug build with the phone plugged in.
 
 ## 2. Checked by hand on the emulator
 
@@ -47,10 +47,11 @@ Measured with the release build **before widget resizing and the letters were ad
 ## 3. Not checked yet
 
 - **Android 13, 14 and 15.** Not run. Android 12 and 16 are tested, and the phone has 17.
-- **The newest build opening on the phone.** It was installed at 17:37 while the phone was locked. Installing always closes Launcher, so OPPO's home screen may show until Home is pressed. The build before it (with the letters) did open and run there.
-- **Resizing on the phone.** The version with resizing (installed 16:58) opened there without a crash, but nobody has resized a widget on it yet. Watch for the Back gesture getting in the way at the right-hand edge.
+- **On the phone, by the owner:** swiping up, adding and resizing widgets (watch for the Back gesture at the right-hand edge), and locking and unlocking.
+- An update arriving through Play. 0.9-RC1 to 0.9-RC2 was only tested with the APKs, on an emulator.
+- Swiping up over a real widget that scrolls.
 - Everyday use on the phone: the Back gesture, theme switching and battery use. Only start-up and scrolling were measured there.
-- The unlock workaround (section 2a) after a phone restart, and with the newest build. It has been seen working on two unlocks.
+- The unlock workaround (section 2a) after a phone restart, and with 0.9-RC2. The setting was still in place at 19:30. It has been seen working on two unlocks.
 - The occasional late frame on the first scroll, probably icons still being drawn. Not investigated.
 - TalkBack.
 
@@ -87,7 +88,7 @@ Release builds are signed automatically (DESIGN.md section 6): `./gradlew assemb
 
 ## 6. Waiting for the owner
 
-- **Next: install 0.9-RC2 from Google Play on the phone**, as the first tester. The copy there now is signed with the PC's debug key, so it has to be uninstalled first, which clears the layout. Then check that it installs, opens, and that widgets can be added and resized.
+- **Next: how 0.9-RC2 behaves on the phone** (section 3). Fix what turns up, then release again with a higher `versionCode`.
 - Going public on Play: finish the app setup (store listing, privacy policy, content forms), run a closed test, then apply for production access. Probably 12 testers for 14 days, not confirmed in the account.
 - Declare the trader status in Play Console by February 2027. Only the owner can do this.
 - Is GPLv2 only right, or "version 2 or later"? Kotlin's library uses Apache 2.0, which the FSF says is not compatible with GPLv2 alone.
