@@ -2,7 +2,7 @@
 
 How Clean Android Launcher is tested, and what has not been tested. Requirement numbers refer to [REQUIREMENTS.md](REQUIREMENTS.md).
 
-**Last full run:** 2026-12-27. All 146 automated tests passed: the 96 unit tests on a PC, and the 50 Android tests on Android 12 and Android 16 emulators.
+**Last full run:** 2026-12-28, for 0.9-RC3. All 146 automated tests passed: the 96 unit tests on a PC, and the 50 Android tests on Android 12 and Android 16 emulators.
 
 ## 1. Unit tests (96)
 
@@ -57,7 +57,7 @@ The screen must be unlocked, and **Launcher must not be the emulator's default h
 
 | Command | Requirement | What it checks |
 |---|---|---|
-| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 132,313 bytes. |
+| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 132,317 bytes. |
 | `./gradlew checkSbom` | N21 | Fails if the list of third-party parts is out of date. See [DEPENDENCIES.md](DEPENDENCIES.md). |
 | `./gradlew lintDebug` | – | Android's own code checks. No errors. |
 
