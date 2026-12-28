@@ -1,4 +1,4 @@
-# Checkpoint (2026-12-28): apps on the home screen done but not released; 0.9-RC2 on GitHub, Google Play and the owner's phone
+# Checkpoint (2026-12-28): 0.9-RC3 prepared but not published; 0.9-RC2 on GitHub, Google Play and the owner's phone
 
 > Read this first when resuming. Then read [REQUIREMENTS.md](REQUIREMENTS.md) and [DESIGN.md](DESIGN.md) (the source of truth).
 
@@ -7,16 +7,17 @@
 - **Stage:** every functional requirement is implemented. It runs on Android 12 and Android 16 emulators and on the owner's phone (OPPO CPH2791, Android 17).
 - **Repo:** `git@github.com:damo2929/Clean-Android-Launcher.git` (public), branch `main`.
 - **GitHub:** 0.9-RC1 and 0.9-RC2 are published as pre-releases. 0.9-RC2 installs over 0.9-RC1. For 0.9-RC1: Checked without signing in: it downloads, matches its checksums and installs on a clean Android 16 emulator, and a fresh clone builds without the key.
+- **0.9-RC3** (`versionCode` 4, 2026-12-28): **prepared, not published.** Built from commit `af9e310`, which is the one to tag `v0.9-RC3`. The signed APK, the bundle for Play, the SBOM, checksums and release notes are in `build/release-0.9-RC3/` on the owner's PC (not in git; `gradlew clean` deletes them). That APK was tried on Android 12 and 16 emulators as an update over 0.9-RC2: settings and shortcuts were kept, and adding, opening and removing apps worked. Updating with real widgets in place was not tried.
 - **Google Play:** **Internal testing**, by invitation only: 0.9-RC1 (`versionCode` 2) from 2026-12-24 18:52, and 0.9-RC2 (`versionCode` 3) from 19:22. Installed from Play on the owner's phone at 19:29: 0.9-RC2, with the same key as the GitHub release, set as the default home app, no crashes. A second tester has been added and has not been heard from yet. The package name is registered to the owner. Play signs with the same key as GitHub, and automatic protection is off (owner's decision), so both versions carry the same code. **Never let Google generate or change the key**, and raise `versionCode` for every upload.
 - **Not in this public repository:** developer account details, Play Console links, the tester link, testers' names and email addresses, and keys.
-- **Tests:** 96 unit tests and 50 Android tests pass, the Android tests on both Android 12 and 16 (last full run 2026-12-27; unit tests, lint, size and SBOM checks run again on 2026-12-28). See [TESTING.md](TESTING.md).
+- **Tests:** 96 unit tests and 50 Android tests pass, the Android tests on both Android 12 and 16 (last full run 2026-12-28, for 0.9-RC3). See [TESTING.md](TESTING.md).
 - **Dependencies:** listed in [DEPENDENCIES.md](DEPENDENCIES.md) and `sbom.cdx.json`. Run `./gradlew updateSbom` after changing one.
 - **Android versions** (N11, decided by the owner on 2026-12-24): the last 6 years, so Android 12 (API 31) and newer. The code for older versions was removed, including a theme bug seen on Android 11. Lint has no errors.
 - **Widget resizing** (F8, F31 to F33, 2026-12-24): hold a widget, then drag its handles or use the buttons. Tried on the emulator with real Clock and Calendar widgets.
 - **Letters in the app list** (F34 to F38, 2026-12-24): headings and a letter strip, tried on the emulator.
 - **Swipe up to open the app list** (F40, F41, 2026-12-24): done and tested on Android 12 and 16 emulators. Released in 0.9-RC2.
-- **Apps on the home screen** (F42 to F46, 2026-12-27): hold an app in the app list to add it; it shares the widgets' rows. Tested on Android 12 and 16 emulators. **Not in 0.9-RC2**; it goes out with the next release. Known limit: apps do not stack beside a tall widget.
-- **Drawer icon** (2026-12-24): made for the app and for Google Play (`store/`). **Not in 0.9-RC2**; it goes out with the next release.
+- **Apps on the home screen** (F42 to F46, 2026-12-27): hold an app in the app list to add it; it shares the widgets' rows. Tested on Android 12 and 16 emulators. **Not in 0.9-RC2**; it goes out with 0.9-RC3. Known limit: apps do not stack beside a tall widget.
+- **Drawer icon** (2026-12-24): made for the app and for Google Play (`store/`). **Not in 0.9-RC2**; it goes out with 0.9-RC3.
 - **Release APK:** about 132 KB signed, against a 1 MB limit. It was 83 KB before Android 12 became the minimum: from then on the build stores the code uncompressed, so Android can run it straight from the APK. Releases are signed with the key in `~/.config/clean-android-launcher/` on the owner's PC. It is backed up in a private repository of the owner's, and the copy there was compared and is identical.
 
 Measured with the release build **before widget resizing and the letters were added**; not measured again since:
@@ -91,7 +92,7 @@ Release builds are signed automatically (DESIGN.md section 6): `./gradlew assemb
 
 ## 6. Waiting for the owner
 
-- When to make the next release, with apps on the home screen and the drawer icon. It needs `versionCode` 4 and a new version name.
+- **Publish 0.9-RC3:** push, tag, GitHub pre-release, then upload the bundle to Play internal testing.
 - **Next: how 0.9-RC2 behaves on the phone** (section 3). Fix what turns up, then release again with a higher `versionCode`.
 - Going public on Play: finish the app setup (store listing, privacy policy, content forms), run a closed test, then apply for production access. Probably 12 testers for 14 days, not confirmed in the account.
 - Declare the trader status in Play Console by February 2027. Only the owner can do this.
