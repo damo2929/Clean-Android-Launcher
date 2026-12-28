@@ -1,6 +1,6 @@
 # Launcher: requirements
 
-Status: version 0.9-RC3, 2026-12-28. Every requirement below is implemented. [TESTING.md](TESTING.md) shows how each one is checked, and [DESIGN.md](DESIGN.md) how it is built.
+Status: version 0.9-RC4, 2026-12-28. Every requirement below is implemented. [TESTING.md](TESTING.md) shows how each one is checked, and [DESIGN.md](DESIGN.md) how it is built.
 
 Requirement numbers never change, so they are not always in order. Items marked **[ASSUMED]** were chosen by the developer's recommendation and have not been explicitly confirmed by the owner.
 
