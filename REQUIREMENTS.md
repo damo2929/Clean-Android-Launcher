@@ -73,7 +73,7 @@ A minimal Android home-screen app that launches applications and hosts widgets. 
   - Limit: the system draws the app-open animation itself, and a launcher cannot fully disable it. The system setting "Remove animations" does disable it.
   - **[ASSUMED]** The touch ripple is an animation too, so a plain pressed colour is used instead. Scroll bars, which fade, are hidden.
 - **N2** No background work while the home screen is not visible. This means no services, no alarms, no WorkManager, no wakelocks and no polling. App-list changes arrive through the system callback only.
-- **N3** Widget updates are listened for only while the home screen is visible (`startListening` in `onStart`, `stopListening` in `onStop`).
+- **N3** Widget updates are listened for only while the home screen is visible (`startListening` in `onStart`, `stopListening` in `onStop`). While it is visible, an update is shown at once, and on returning to it the latest state is already there, never an old one. This matters for widgets that control locks and cars. How soon the widget's own app learns of a change is up to that app and Android.
 - **N4** No network access. The `INTERNET` permission is not declared, so the launcher uses none of the user's data allowance.
 - **N19** No data is collected: no analytics, adverts, accounts, crash reporting or usage records. The launcher uses no external data, and everything it stores stays on the device. The README tells users this.
 - **N5** Icons are decoded at display size, off the main thread, into a memory-bounded cache.

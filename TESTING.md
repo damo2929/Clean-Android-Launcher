@@ -2,7 +2,7 @@
 
 How Clean Android Launcher is tested, and what has not been tested. Requirement numbers refer to [REQUIREMENTS.md](REQUIREMENTS.md).
 
-**Last full run:** 2026-12-28, for 0.9-RC3. All 146 automated tests passed: the 96 unit tests on a PC, and the 50 Android tests on Android 12 and Android 16 emulators.
+**Last full run:** 2026-12-28, for 0.9-RC3. All 149 automated tests passed: the 96 unit tests on a PC, and the 53 Android tests on Android 12 and Android 16 emulators.
 
 ## 1. Unit tests (96)
 
@@ -23,7 +23,7 @@ These check the app's logic. They need no device and take a few seconds.
 | `SwipeUpTest` | 8 | F40, F41 | how far, how straight and how soon a swipe must be, other directions, long press, cancelled touches |
 | `AppFilterTest` | 8 | F11, F15 | locale sort, case-insensitive and accent-insensitive search, empty query returns all |
 
-## 2. Android tests (50)
+## 2. Android tests (53)
 
 These run inside Android, with real screens, touches and storage. **They clear the launcher's settings, so use an emulator and never a phone you rely on.** Gradle's `connectedDebugAndroidTest` runs on every connected device, so the commands below name one.
 
@@ -47,6 +47,7 @@ adb shell am instrument -w uk.damiendye.launcher.test/androidx.test.runner.Andro
 | `SwipeUpGestureTest` | 8 | F40, F41 | opens from empty space, shortcuts and widgets, before the finger lifts; a page that scrolls goes first; nothing while editing, in other directions or from the bottom edge |
 | `WidgetEditTest` | 8 | F8, F31, F32 | side by side, holding a widget starts editing, dragging each handle, the buttons, removing |
 | `HomeAppsTest` | 5 | F42 to F46 | adding from the app's menu, not offered twice, beside a widget, tapping opens it, moving and removing, uninstalled apps go |
+| `WidgetUpdateTest` | 3 | N3 | with a real widget from another process: its updates are shown at once (measured 1 to 28 ms), the latest state is there on returning to the home screen, and tapping its button updates it at once (measured 24 to 104 ms, most of it in the widget's own app) |
 | `AppSourceTest` | 4 | F11, F13, F17 | the list contains the system Settings app and launcher settings, has no duplicates, and reports changes |
 | `ThemeSwitchTest` | 1 | F19, F20 | the home screen follows every theme change made in Settings, several times over |
 | `NoAnimationTest` | 4 | N1 | resolved theme has a null window animation style; GridView has no layout animation; no view lifts or ripples when pressed |
