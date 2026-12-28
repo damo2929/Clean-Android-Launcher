@@ -1,4 +1,4 @@
-# Checkpoint (2026-12-28): 0.9-RC3 on GitHub, not yet on Google Play; 0.9-RC2 on Google Play and the owner's phone
+# Checkpoint (2026-12-28): 0.9-RC3 on GitHub and Google Play internal testing; 0.9-RC2 last seen on the owner's phone
 
 > Read this first when resuming. Then read [REQUIREMENTS.md](REQUIREMENTS.md) and [DESIGN.md](DESIGN.md) (the source of truth).
 
@@ -7,8 +7,8 @@
 - **Stage:** every functional requirement is implemented. It runs on Android 12 and Android 16 emulators and on the owner's phone (OPPO CPH2791, Android 17).
 - **Repo:** `git@github.com:damo2929/Clean-Android-Launcher.git` (public), branch `main`.
 - **GitHub:** 0.9-RC1, 0.9-RC2 and 0.9-RC3 are published as pre-releases. 0.9-RC2 installs over 0.9-RC1. For 0.9-RC1: Checked without signing in: it downloads, matches its checksums and installs on a clean Android 16 emulator, and a fresh clone builds without the key.
-- **0.9-RC3** (`versionCode` 4, 2026-12-28): **published on GitHub at 20:25, not yet uploaded to Play.** Built from commit `af9e310`, tagged `v0.9-RC3`. Downloaded without signing in, it matches its checksums. The signed APK, the bundle for Play, the SBOM, checksums and release notes are in `build/release-0.9-RC3/` on the owner's PC (not in git; `gradlew clean` deletes them). That APK was tried on Android 12 and 16 emulators as an update over 0.9-RC2: settings and shortcuts were kept, and adding, opening and removing apps worked. Updating with real widgets in place was not tried.
-- **Google Play:** **Internal testing**, by invitation only: 0.9-RC1 (`versionCode` 2) from 2026-12-24 18:52, and 0.9-RC2 (`versionCode` 3) from 19:22. Installed from Play on the owner's phone at 19:29: 0.9-RC2, with the same key as the GitHub release, set as the default home app, no crashes. A second tester has been added and has not been heard from yet. The package name is registered to the owner. Play signs with the same key as GitHub, and automatic protection is off (owner's decision), so both versions carry the same code. **Never let Google generate or change the key**, and raise `versionCode` for every upload.
+- **0.9-RC3** (`versionCode` 4, 2026-12-28): **published on GitHub at 20:25 and on Play internal testing at 20:28.** Built from commit `af9e310`, tagged `v0.9-RC3`. Downloaded without signing in, it matches its checksums. The signed APK, the bundle for Play, the SBOM, checksums and release notes are in `build/release-0.9-RC3/` on the owner's PC (not in git; `gradlew clean` deletes them). That APK was tried on Android 12 and 16 emulators as an update over 0.9-RC2: settings and shortcuts were kept, and adding, opening and removing apps worked. Updating with real widgets in place was not tried.
+- **Google Play:** **Internal testing**, by invitation only: 0.9-RC1 (`versionCode` 2) from 2026-12-24 18:52, 0.9-RC2 (`versionCode` 3) from 19:22, and 0.9-RC3 (`versionCode` 4) from 2026-12-28 20:28. Installed from Play on the owner's phone at 19:29: 0.9-RC2, with the same key as the GitHub release, set as the default home app, no crashes. A second tester has been added and has not been heard from yet. The package name is registered to the owner. Play signs with the same key as GitHub, and automatic protection is off (owner's decision), so both versions carry the same code. **Never let Google generate or change the key**, and raise `versionCode` for every upload.
 - **Not in this public repository:** developer account details, Play Console links, the tester link, testers' names and email addresses, and keys.
 - **Tests:** 96 unit tests and 53 Android tests pass, the Android tests on both Android 12 and 16 (last full run 2026-12-28, for 0.9-RC3). See [TESTING.md](TESTING.md).
 - **Dependencies:** listed in [DEPENDENCIES.md](DEPENDENCIES.md) and `sbom.cdx.json`. Run `./gradlew updateSbom` after changing one.
@@ -101,7 +101,7 @@ Release builds are signed automatically (DESIGN.md section 6): `./gradlew assemb
 
 ## 6. Waiting for the owner
 
-- **Upload the 0.9-RC3 bundle to Play internal testing**, then check that the phone updates and keeps its widgets.
+- **Next: update the phone to 0.9-RC3 through Play**, and check that it keeps its widgets.
 - **Next: how 0.9-RC2 behaves on the phone** (section 3). Fix what turns up, then release again with a higher `versionCode`.
 - Going public on Play: finish the app setup (store listing, privacy policy, content forms), run a closed test, then apply for production access. Probably 12 testers for 14 days, not confirmed in the account.
 - Declare the trader status in Play Console by February 2027. Only the owner can do this.
