@@ -6,6 +6,9 @@ import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Intent
 import android.graphics.Rect
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -15,6 +18,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.TextView
 import android.widget.Toast
 import android.window.OnBackInvokedDispatcher
 import uk.damiendye.launcher.R
@@ -57,7 +61,8 @@ class MainActivity : LauncherActivity() {
         widgets = HomeWidgets(
             this, widgetArea, findViewById(R.id.widget_overlay), findViewById(R.id.edit_bar), BIND_WIDGET, SET_UP_WIDGET,
             pendingId = savedInstanceState?.getInt(PENDING_WIDGET, 0)?.takeIf { it != 0 },
-            onLayoutChanged = { hint.visibility = if (it.widgets.isEmpty()) View.VISIBLE else View.GONE },
+            appView = ::homeAppView,
+            onLayoutChanged = { hint.visibility = if (it.items.isEmpty()) View.VISIBLE else View.GONE },
         )
         widgetArea.setOnLongClickListener { showHomeMenu(); true }
         hint.setOnLongClickListener { showHomeMenu(); true }
@@ -75,7 +80,10 @@ class MainActivity : LauncherActivity() {
         app.appSource.start(
             onPackage = { packageName, profileId, removed ->
                 app.icons.drop(packageName)
-                if (removed) shortcuts.save(shortcuts.load().removePackage(packageName, profileId))
+                if (removed) {
+                    shortcuts.save(shortcuts.load().removePackage(packageName, profileId))
+                    widgets.removePackage(packageName, profileId)
+                }
             },
             onChange = {
                 appsOutOfDate = true
@@ -185,6 +193,7 @@ class MainActivity : LauncherActivity() {
                 if (isDestroyed) return@runOnUiThread
                 appGrid.setApps(loaded)
                 widgets.refresh()
+                widgets.refreshApps(source::isInstalled, paused)
                 // Catches uninstalls that happened while the launcher was not running (F29).
                 val bar = shortcuts.load()
                 val installed = bar.apps.filterTo(mutableSetOf(), source::isInstalled)
@@ -219,6 +228,43 @@ class MainActivity : LauncherActivity() {
         }
     }
 
+    /** An app's icon and name among the widgets (F42). */
+    private fun homeAppView(key: AppKey): View {
+        val entry = app.appSource.find(key)
+        val name = entry?.label ?: key.packageName
+        val view = layoutInflater.inflate(R.layout.item_home_app, null) as TextView
+        view.text = name
+        view.setOnClickListener { launch(key, it) }
+        view.setOnLongClickListener { showHomeAppMenu(key, name); true }
+        val size = dp(SHORTCUT_ICON_DP)
+        fun show(icon: Drawable) {
+            icon.setBounds(0, 0, size, size)
+            view.setCompoundDrawables(null, icon, null, null)
+        }
+        if (entry != null) {
+            // An empty drawable keeps the space while the icon loads, so nothing jumps.
+            app.icons.bind(view, entry, size) { show(if (it == null) ColorDrawable(0) else BitmapDrawable(resources, it)) }
+        } else {
+            show(packageManager.defaultActivityIcon)
+            view.alpha = 0.4f
+        }
+        return view
+    }
+
+    private fun showHomeAppMenu(key: AppKey, name: String) = showMenu(
+        name,
+        listOf(
+            R.string.widget_move_earlier to { widgets.moveApp(key, -1) },
+            R.string.widget_move_later to { widgets.moveApp(key, 1) },
+            R.string.home_app_remove to { widgets.removeApp(key) },
+        ),
+    )
+
+    private fun addToHome(key: AppKey) {
+        widgets.addApp(key)
+        Toast.makeText(this, R.string.app_added_to_home, Toast.LENGTH_SHORT).show()
+    }
+
     private fun launch(key: AppKey, from: View) {
         val bounds = Rect().also(from::getGlobalVisibleRect)
         if (!app.appSource.launch(key, bounds, noAnimation)) cannotOpen()
@@ -229,6 +275,7 @@ class MainActivity : LauncherActivity() {
     private fun showAppMenu(entry: AppEntry) = showMenu(
         entry.label,
         buildList {
+            if (entry.key !in widgets.apps) add(R.string.app_add_to_home to { addToHome(entry.key) })
             add(R.string.app_info to { if (!app.appSource.showAppInfo(entry.key, noAnimation)) cannotOpen() })
             if (!entry.isSystem) add(R.string.app_uninstall to { uninstall(entry.key) })
         },
@@ -246,7 +293,7 @@ class MainActivity : LauncherActivity() {
             add(R.string.menu_add_widget to {
                 startActivityForResult(Intent(this@MainActivity, WidgetPickerActivity::class.java), PICK_WIDGET)
             })
-            if (!widgets.isEmpty) add(R.string.menu_edit_widgets to { widgets.edit() })
+            if (widgets.hasWidgets) add(R.string.menu_edit_widgets to { widgets.edit() })
             if (!shortcuts.load().isFull) add(R.string.shortcut_add to { shortcuts.add() })
             add(R.string.menu_settings to {
                 startActivity(

@@ -30,13 +30,15 @@ import kotlin.math.abs
 import uk.damiendye.launcher.R
 import uk.damiendye.launcher.core.AddWidgetFlow
 import uk.damiendye.launcher.core.AddWidgetStep
+import uk.damiendye.launcher.core.AppKey
+import uk.damiendye.launcher.core.PlacedApp
 import uk.damiendye.launcher.core.PlacedWidget
 import uk.damiendye.launcher.core.WidgetBinder
 import uk.damiendye.launcher.core.WidgetLayout
 import uk.damiendye.launcher.data.LauncherPrefs
 import uk.damiendye.launcher.data.WidgetLayoutStore
 
-/** The widgets on the home screen: showing, adding, editing (F3 to F10, F31, F32). */
+/** The widgets and apps on the home screen: showing, adding, editing (F3 to F10, F31, F32, F42 to F46). */
 class HomeWidgets(
     private val activity: Activity,
     private val area: LinearLayout,
@@ -45,6 +47,7 @@ class HomeWidgets(
     private val permissionRequest: Int,
     private val setupRequest: Int,
     pendingId: Int?,
+    private val appView: (AppKey) -> View,
     private val onLayoutChanged: (WidgetLayout) -> Unit,
 ) {
     private val store = WidgetLayoutStore(LauncherPrefs.open(activity))
@@ -58,7 +61,9 @@ class HomeWidgets(
 
     val pendingId: Int? get() = flow.pendingId
 
-    val isEmpty: Boolean get() = layout.widgets.isEmpty()
+    val hasWidgets: Boolean get() = layout.widgets.isNotEmpty()
+
+    val apps: List<AppKey> get() = layout.apps
 
     val isEditing: Boolean get() = overlay.visibility == View.VISIBLE
 
@@ -128,6 +133,21 @@ class HomeWidgets(
         if (outOfDate) render()
     }
 
+    fun addApp(app: AppKey) = change(layout.add(app))
+
+    fun moveApp(app: AppKey, delta: Int) = change(layout.move(app, delta))
+
+    fun removeApp(app: AppKey) = change(layout.remove(app))
+
+    fun removePackage(packageName: String, profileId: Long) = change(layout.removePackage(packageName, profileId))
+
+    /** After the app list was loaded: drops apps that are gone, and shows changed names and icons (F45). */
+    fun refreshApps(isInstalled: (AppKey) -> Boolean, pausedProfiles: Set<Long>) {
+        if (layout.apps.isEmpty()) return
+        val new = layout.reconcile(layout.apps.filterTo(mutableSetOf(), isInstalled), pausedProfiles)
+        if (new == layout) render() else change(new)
+    }
+
     fun add(provider: AppWidgetProviderInfo) {
         pendingProvider = provider
         handle(flow.start(provider))
@@ -189,29 +209,40 @@ class HomeWidgets(
         host.deleteAppWidgetId(id)
         hostViews.remove(id)
         change(layout.remove(id))
-        if (isEmpty) stopEditing() else edit()
+        if (hasWidgets) edit() else stopEditing()
     }
 
     /** Rebuilds the rows. The widgets' own views are kept, so they do not have to load again. */
     private fun render() {
         area.removeAllViews()
-        for (widgets in layout.rows()) {
+        for (items in layout.rows()) {
             val row = LinearLayout(activity)
             row.weightSum = WidgetLayout.GRID_COLUMNS.toFloat()
             row.isBaselineAligned = false
-            for (widget in widgets) {
-                val frame = WidgetFrame(activity) { edit(widget.id) }
-                frame.tag = widget.id
-                val content = contentFor(widget.id)
-                (content.parent as ViewGroup?)?.removeView(content)
-                frame.addView(content, FrameLayout.LayoutParams(MATCH, MATCH))
-                val height = Math.round(widget.heightDp * activity.resources.displayMetrics.density)
-                row.addView(frame, LinearLayout.LayoutParams(0, height, widget.columns.toFloat()))
+            for (item in items) {
+                val view = when (item) {
+                    is PlacedWidget -> frameFor(item)
+                    is PlacedApp -> appView(item.key).also { it.tag = item.key }
+                }
+                val height = when (item) {
+                    is PlacedWidget -> Math.round(item.heightDp * activity.resources.displayMetrics.density)
+                    is PlacedApp -> WRAP
+                }
+                row.addView(view, LinearLayout.LayoutParams(0, height, item.columns.toFloat()))
             }
-            area.addView(row, LinearLayout.LayoutParams(MATCH, ViewGroup.LayoutParams.WRAP_CONTENT))
+            area.addView(row, LinearLayout.LayoutParams(MATCH, WRAP))
         }
         overlay.invalidate()
         onLayoutChanged(layout)
+    }
+
+    private fun frameFor(widget: PlacedWidget): View {
+        val frame = WidgetFrame(activity) { edit(widget.id) }
+        frame.tag = widget.id
+        val content = contentFor(widget.id)
+        (content.parent as ViewGroup?)?.removeView(content)
+        frame.addView(content, FrameLayout.LayoutParams(MATCH, MATCH))
+        return frame
     }
 
     private fun contentFor(id: Int): View {
@@ -302,6 +333,7 @@ class HomeWidgets(
     private companion object {
         const val HOST_ID = 1
         const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
+        const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
     }
 }
 

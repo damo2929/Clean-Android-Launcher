@@ -3,18 +3,51 @@ package uk.damiendye.launcher.core
 
 import kotlin.math.roundToInt
 
+/** Something on the home screen, and how many of the grid's columns it takes. */
+sealed interface HomeItem {
+    val columns: Int
+}
+
 /** A widget on the home screen: its AppWidget id and the size the user gave it. */
-data class PlacedWidget(val id: Int, val heightDp: Int, val columns: Int = WidgetLayout.GRID_COLUMNS)
+data class PlacedWidget(
+    val id: Int,
+    val heightDp: Int,
+    override val columns: Int = WidgetLayout.GRID_COLUMNS,
+) : HomeItem
 
-/** The home screen's widgets, in order. They fill rows from the top. Every change returns a new layout. */
-data class WidgetLayout(val widgets: List<PlacedWidget> = emptyList()) {
+/** An app on the home screen (F42). Always one column wide. */
+data class PlacedApp(val key: AppKey) : HomeItem {
+    override val columns: Int get() = 1
+}
 
-    fun add(widget: PlacedWidget) = WidgetLayout(widgets.filterNot { it.id == widget.id } + widget)
+/** The home screen's widgets and apps, in one order. They fill rows from the top. Every change returns a new layout. */
+data class WidgetLayout(val items: List<HomeItem> = emptyList()) {
 
-    fun remove(id: Int) = WidgetLayout(widgets.filterNot { it.id == id })
+    val widgets: List<PlacedWidget> get() = items.filterIsInstance<PlacedWidget>()
+
+    val apps: List<AppKey> get() = items.filterIsInstance<PlacedApp>().map { it.key }
+
+    fun add(widget: PlacedWidget) = WidgetLayout(remove(widget.id).items + widget)
+
+    fun remove(id: Int) = WidgetLayout(items.filterNot { it is PlacedWidget && it.id == id })
 
     /** Moves a widget [delta] places later (negative: earlier). */
-    fun move(id: Int, delta: Int) = WidgetLayout(widgets.moved(widgets.indexOfFirst { it.id == id }, delta))
+    fun move(id: Int, delta: Int) =
+        WidgetLayout(items.moved(items.indexOfFirst { it is PlacedWidget && it.id == id }, delta))
+
+    /** An app can only be there once (F46). */
+    fun add(app: AppKey) = if (app in apps) this else WidgetLayout(items + PlacedApp(app))
+
+    fun remove(app: AppKey) = WidgetLayout(items - PlacedApp(app))
+
+    fun move(app: AppKey, delta: Int) = WidgetLayout(items.moved(items.indexOf(PlacedApp(app)), delta))
+
+    fun removePackage(packageName: String, profileId: Long) =
+        keepApps { it.packageName != packageName || it.profileId != profileId }
+
+    /** Drops apps that are gone, by the same rule as [ShortcutBar.reconcile] (F29, F45). */
+    fun reconcile(installed: Set<AppKey>, pausedProfiles: Set<Long>) =
+        keepApps { it in installed || it.profileId in pausedProfiles }
 
     /** Makes a widget taller by [steps] fixed steps (negative: shorter). */
     fun resize(id: Int, steps: Int) =
@@ -31,17 +64,17 @@ data class WidgetLayout(val widgets: List<PlacedWidget> = emptyList()) {
         )
     }
 
-    /** A widget goes beside the one before it if there is room, and otherwise starts a new row. */
-    fun rows(): List<List<PlacedWidget>> {
-        val rows = mutableListOf<MutableList<PlacedWidget>>()
+    /** An item goes beside the one before it if there is room, and otherwise starts a new row. */
+    fun rows(): List<List<HomeItem>> {
+        val rows = mutableListOf<MutableList<HomeItem>>()
         var used = GRID_COLUMNS
-        for (widget in widgets) {
-            if (used + widget.columns > GRID_COLUMNS) {
-                rows += mutableListOf<PlacedWidget>()
+        for (item in items) {
+            if (used + item.columns > GRID_COLUMNS) {
+                rows += mutableListOf<HomeItem>()
                 used = 0
             }
-            rows.last() += widget
-            used += widget.columns
+            rows.last() += item
+            used += item.columns
         }
         return rows
     }
@@ -50,17 +83,25 @@ data class WidgetLayout(val widgets: List<PlacedWidget> = emptyList()) {
     fun orphans(hostIds: Set<Int>, pendingId: Int?): Set<Int> =
         hostIds.filterTo(mutableSetOf()) { id -> id != pendingId && widgets.none { it.id == id } }
 
-    /** "id:heightDp:columns;id:heightDp:columns" */
-    fun encode(): String = widgets.joinToString(";") { "${it.id}:${it.heightDp}:${it.columns}" }
+    /** "id:heightDp:columns" for a widget and "app:package/class/profile" for an app, joined by ";" */
+    fun encode(): String = items.joinToString(";") {
+        when (it) {
+            is PlacedWidget -> "${it.id}:${it.heightDp}:${it.columns}"
+            is PlacedApp -> APP_PREFIX + it.key.encode()
+        }
+    }
 
     private fun change(id: Int, transform: (PlacedWidget) -> PlacedWidget) =
-        WidgetLayout(widgets.map { if (it.id == id) transform(it) else it })
+        WidgetLayout(items.map { if (it is PlacedWidget && it.id == id) transform(it) else it })
+
+    private fun keepApps(keep: (AppKey) -> Boolean) = WidgetLayout(items.filter { it !is PlacedApp || keep(it.key) })
 
     companion object {
         const val GRID_COLUMNS = 6
         const val MIN_HEIGHT_DP = 40
         const val MAX_HEIGHT_DP = 720
         const val RESIZE_STEP_DP = 20
+        private const val APP_PREFIX = "app:"
 
         fun clampHeight(heightDp: Int): Int = heightDp.coerceIn(MIN_HEIGHT_DP, MAX_HEIGHT_DP)
 
@@ -75,7 +116,11 @@ data class WidgetLayout(val widgets: List<PlacedWidget> = emptyList()) {
             if (total <= 0) GRID_COLUMNS else clampColumns((width / total * GRID_COLUMNS).roundToInt())
 
         fun decode(stored: String?): WidgetLayout =
-            WidgetLayout(stored.orEmpty().split(';').mapNotNull(::decodeWidget))
+            WidgetLayout(stored.orEmpty().split(';').mapNotNull(::decodeItem))
+
+        private fun decodeItem(stored: String): HomeItem? =
+            if (stored.startsWith(APP_PREFIX)) AppKey.decode(stored.removePrefix(APP_PREFIX))?.let(::PlacedApp)
+            else decodeWidget(stored)
 
         private fun decodeWidget(stored: String): PlacedWidget? {
             val parts = stored.split(':')

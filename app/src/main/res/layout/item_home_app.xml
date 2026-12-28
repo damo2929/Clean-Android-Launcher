@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An app on the home screen. White with a shadow, to be readable on any wallpaper. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/pressed"
+    android:drawablePadding="6dp"
+    android:ellipsize="end"
+    android:gravity="center_horizontal"
+    android:maxLines="1"
+    android:paddingHorizontal="2dp"
+    android:paddingVertical="10dp"
+    android:shadowColor="#FF000000"
+    android:shadowRadius="6"
+    android:textColor="#FFFFFFFF"
+    android:textSize="12sp" />

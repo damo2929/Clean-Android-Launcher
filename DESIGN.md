@@ -18,7 +18,7 @@ Runtime dependencies: none apart from the Kotlin stdlib. Test-only dependencies:
 
 ## 2. Screens
 
-1. **Home** (`MainActivity`, `singleTask`, HOME filter). The wallpaper shows through. Widgets fill rows from the top in order, starting a new row when the next one doesn't fit, and scroll if they overflow. A fixed shortcut bar sits at the bottom: the user's chosen apps plus the "Apps" button. Long-pressing a shortcut offers Replace, Move left, Move right and Remove. Long-pressing an empty area, or the "Apps" button (for when widgets fill the screen), opens a plain menu: Add widget, Edit widgets, Add shortcut, Settings.
+1. **Home** (`MainActivity`, `singleTask`, HOME filter). The wallpaper shows through. Widgets and apps fill rows from the top in one order, starting a new row when the next one doesn't fit, and scroll if they overflow. A fixed shortcut bar sits at the bottom: the user's chosen apps plus the "Apps" button. Long-pressing a shortcut offers Replace, Move left, Move right and Remove. Long-pressing an empty area, or the "Apps" button (for when widgets fill the screen), opens a plain menu: Add widget, Edit widgets, Add shortcut, Settings.
 2. **App list.** A full-screen view inside `MainActivity` that is shown or hidden instantly with `View.VISIBLE`/`GONE` and no animation. It has a search box, a `GridView` with N columns, and the letter strip. A `GridView` cannot have a full-width row, so a letter heading is one cell followed by empty cells, and each group is filled up with empty cells to the end of its row. This keeps a single recycling view and no added library. It is opened with the "Apps" button or by swiping up. `HomeLayout`, the home view, watches every touch and takes it over once `SwipeUp` recognises a swipe (48 dp, mostly upwards, begun before the long-press time), so an icon under the finger does not open. It does not watch touches that start on something that can still scroll up, in the bottom gesture area, or while widgets are being edited. Back or Home returns to the home view.
 3. **Widget picker.** A plain list of installed providers (label, app name, preview).
 4. **Edit mode.** Opened by holding a widget, or from the home menu. A clear view (`WidgetEditOverlay`) covers the widgets, so they get no touches. It outlines the selected widget and draws three handles: side (width), bottom (height) and corner (both). Tapping another widget selects it. While dragging, only the outline changes; the widget is resized once, on release, which saves redrawing. A bar at the bottom has the same actions as buttons, plus move and remove. The handles are excluded from the system Back gesture, which would otherwise steal drags at the screen edge.
@@ -37,7 +37,7 @@ uk.damiendye.launcher
 ├── core/                      pure Kotlin, JVM-unit-tested
 │   ├── GridConfig             columns clamp (3..8), icon size from cell width
 │   ├── ThemeResolver          (ThemeMode, systemIsDark) -> isDark; ThemeMode <-> stored string
-│   ├── WidgetLayout           immutable list of PlacedWidget: add/remove/move/resize, rows, snapping, encode/decode
+│   ├── WidgetLayout           immutable list of PlacedWidget and PlacedApp: add/remove/move/resize, rows, snapping, encode/decode
 │   ├── AddWidgetFlow          steps for adding a widget (bind, permission, set-up); WidgetBinder is the seam to Android
 │   ├── ShortcutBar            immutable list of app keys (component + profile): add/replace/remove/move, limit, encode/decode
 │   ├── SwipeUp                tells a swipe up from other touches
@@ -56,7 +56,7 @@ uk.damiendye.launcher
     ├── LauncherActivity       base of every screen: theme, no animations, system bars, menus
     ├── MainActivity           home, app list, shortcut bar
     ├── HomeLayout             the home view; notices the swipe up
-    ├── HomeWidgets            widget host lifecycle, add/edit widgets
+    ├── HomeWidgets            widget host lifecycle, add/edit widgets, rows of widgets and apps
     ├── WidgetEditOverlay      outline, handles and dragging in edit mode
     ├── ShortcutEditor         shortcut menus and changes, shared by home and Settings
     ├── AppGrid                searchable grid and its adapter, no animation
@@ -82,6 +82,12 @@ The pending id is kept in `onSaveInstanceState`, so the flow survives process de
 3. `onPackageRemoved` drops that app's shortcuts. `onPackagesUnavailable` keeps them. Removals missed while the launcher wasn't running are caught when the app list loads.
 
 Phone, messages, browser and camera are found by resolving their standard intents, so the manifest `<queries>` block needs an entry for each.
+
+**Apps on the home screen (F42 to F46).**
+- They are kept in the same ordered list as the widgets, and in the same `widgets` preference: `app:package/class/profile` beside `id:height:columns`. Older layouts read unchanged. 0.9-RC2 skips the entries it doesn't know.
+- An app's cell is as tall as its icon and one line of text, so it grows with the font size (N13). A row is as tall as its tallest item. **Limit:** apps do not stack beside a tall widget, so the space under them stays empty.
+- Uninstalled apps are dropped at the same two moments as shortcuts: `onPackageRemoved`, and when the app list loads.
+- Edit mode selects widgets only. Apps have their own menu.
 
 **Theme.**
 - `UiModeManager.setApplicationNightMode` applies the choice to the window theme and to hosted widgets. The system persists it.

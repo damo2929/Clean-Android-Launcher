@@ -4,7 +4,7 @@ package uk.damiendye.launcher.core
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** F6 to F9, F31 and F33: remove, reorder, resize, arrange and store the home-screen widgets. */
+/** F6 to F9, F31, F33 and F42 to F46: arrange, change and store the home screen's widgets and apps. */
 class WidgetLayoutTest {
 
     private val clock = PlacedWidget(id = 1, heightDp = 100)
@@ -163,5 +163,74 @@ class WidgetLayoutTest {
     fun `impossible stored widths are corrected and broken ones skipped`() {
         val widths = WidgetLayout.decode("1:100:0;2:100:99;3:100:wide;4:100:2:7").widgets.associate { it.id to it.columns }
         assertEquals(mapOf(1 to 1, 2 to 6), widths)
+    }
+
+    // Apps on the home screen (F42 to F46).
+
+    private val phone = AppKey("com.phone", "com.phone.Main", 0)
+    private val maps = AppKey("com.maps", "com.maps.Main", 0)
+    private val workMail = AppKey("com.mail", "com.mail.Main", 10)
+    private val mixed = WidgetLayout(listOf(clock, PlacedApp(phone), PlacedApp(maps), mail, PlacedApp(workMail)))
+
+    @Test
+    fun `a new app goes last, after widgets and other apps`() {
+        assertEquals(layout.items + PlacedApp(phone) + PlacedApp(maps), layout.add(phone).add(maps).items)
+    }
+
+    @Test
+    fun `an app already there is not added twice`() {
+        assertEquals(mixed, mixed.add(phone))
+    }
+
+    @Test
+    fun `removing an app leaves everything else`() {
+        assertEquals(listOf(clock, PlacedApp(maps), mail, PlacedApp(workMail)), mixed.remove(phone).items)
+        assertEquals(layout, layout.remove(phone))
+    }
+
+    @Test
+    fun `apps and widgets move past each other and stop at both ends`() {
+        assertEquals(listOf(PlacedApp(phone), clock), mixed.move(phone, -1).items.take(2))
+        assertEquals(listOf(PlacedApp(phone), clock), mixed.move(1, 1).items.take(2))
+        assertEquals(mixed, mixed.move(workMail, 1))
+        assertEquals(mixed, mixed.move(phone, -1).move(phone, 1))
+    }
+
+    @Test
+    fun `an app takes one column, beside widgets if there is room`() {
+        val narrow = PlacedWidget(1, 100, 5)
+        val apps = (1..8).map { PlacedApp(AppKey("p$it", "c", 0)) }
+        assertEquals(
+            listOf(listOf(narrow, apps[0]), apps.subList(1, 7), listOf(apps[7])),
+            WidgetLayout(listOf(narrow) + apps).rows(),
+        )
+    }
+
+    @Test
+    fun `apps and widgets survive encoding in order`() {
+        assertEquals(mixed, WidgetLayout.decode(mixed.encode()))
+    }
+
+    @Test
+    fun `broken app entries are skipped`() {
+        assertEquals(WidgetLayout(listOf(clock)), WidgetLayout.decode("app:;app:a/b;app:a/b/x;1:100;app"))
+    }
+
+    @Test
+    fun `widgets lists only the widgets, and apps are never orphans`() {
+        assertEquals(listOf(clock, mail), mixed.widgets)
+        assertEquals(setOf(8), mixed.orphans(hostIds = setOf(1, 2, 8), pendingId = null))
+    }
+
+    @Test
+    fun `uninstalling a package drops its apps in that profile only`() {
+        assertEquals(mixed.remove(phone), mixed.removePackage("com.phone", 0))
+        assertEquals(mixed, mixed.removePackage("com.mail", 0))
+    }
+
+    @Test
+    fun `reconcile drops missing apps but keeps widgets and paused profiles`() {
+        assertEquals(mixed.remove(maps), mixed.reconcile(setOf(phone), pausedProfiles = setOf(10L)))
+        assertEquals(mixed.remove(maps).remove(workMail), mixed.reconcile(setOf(phone), pausedProfiles = emptySet()))
     }
 }

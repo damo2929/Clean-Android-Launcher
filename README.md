@@ -39,7 +39,11 @@ Then make it your home screen:
 - **Swipe up** anywhere on the home screen, or tap the **grid button** at the bottom right, to see all your apps, grouped by first letter. Start a little above the bottom edge, because Android uses the edge itself to go Home. If a widget under your finger can scroll, it scrolls instead.
 - Tap or slide along the **letters on the right** to jump to a letter.
 - Type in the **search box** to find an app by name.
-- **Hold an app** for its app info, or to uninstall it.
+- **Hold an app** to add it to your home screen, see its app info, or uninstall it.
+
+### Apps on the home screen
+- **Add one:** hold it in the list of apps and choose **Add to home screen**. It goes after your widgets and other apps.
+- **Move or remove one:** hold it on the home screen. Removing it there does not uninstall it.
 
 ### Shortcuts at the bottom
 The row starts with your phone, messages, browser and camera apps. **Hold a shortcut** to replace, move or remove it, or to add another. You can have up to five.

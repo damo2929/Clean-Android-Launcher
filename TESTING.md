@@ -2,9 +2,9 @@
 
 How Clean Android Launcher is tested, and what has not been tested. Requirement numbers refer to [REQUIREMENTS.md](REQUIREMENTS.md).
 
-**Last full run:** 2026-12-24. All 131 automated tests passed: the 86 unit tests on a PC, and the 45 Android tests on Android 12 and Android 16 emulators.
+**Last full run:** 2026-12-27. All 146 automated tests passed: the 96 unit tests on a PC, and the 50 Android tests on Android 12 and Android 16 emulators.
 
-## 1. Unit tests (86)
+## 1. Unit tests (96)
 
 These check the app's logic. They need no device and take a few seconds.
 
@@ -16,14 +16,14 @@ These check the app's logic. They need no device and take a few seconds.
 |---|---|---|---|
 | `GridConfigTest` | 6 | F18 | clamp below 3 and above 8, default 5, icon size limits |
 | `ThemeResolverTest` | 6 | F19, F20 | all 3 modes × system light/dark; unknown stored value → SYSTEM |
-| `WidgetLayoutTest` | 22 | F6 to F9, F31, F33 | add (duplicate id replaced), remove, move at both ends, width and height limits, snapping, rows, encode/decode round trip, old text without widths, corrupt string → empty/skips bad entries |
+| `WidgetLayoutTest` | 32 | F6 to F9, F31, F33, F42 to F46 | widgets and apps: add (duplicate id replaced), remove, move at both ends, width and height limits, snapping, rows, encode/decode round trip, old text without widths, corrupt string → empty/skips bad entries, uninstalled apps dropped and paused profiles kept |
 | `AddWidgetFlowTest` | 9 | F4, F5 | bind, permission and set-up paths; every cancelled path releases the id; resuming after process death |
 | `ShortcutBarTest` | 18 | F25, F27 to F30 | add, replace, remove, move at both ends, limit reached, duplicate app rejected, encode/decode round trip, corrupt entries skipped |
 | `AppSectionsTest` | 9 | F34, F35 | letters with accents, numbers and symbols, several languages; one heading per letter; empty cells for every column count |
 | `SwipeUpTest` | 8 | F40, F41 | how far, how straight and how soon a swipe must be, other directions, long press, cancelled touches |
 | `AppFilterTest` | 8 | F11, F15 | locale sort, case-insensitive and accent-insensitive search, empty query returns all |
 
-## 2. Android tests (45)
+## 2. Android tests (50)
 
 These run inside Android, with real screens, touches and storage. **They clear the launcher's settings, so use an emulator and never a phone you rely on.** Gradle's `connectedDebugAndroidTest` runs on every connected device, so the commands below name one.
 
@@ -46,6 +46,7 @@ adb shell am instrument -w uk.damiendye.launcher.test/androidx.test.runner.Andro
 | `HomeScreenTest` | 8 | F18, F24, F34, F36, F37, F39, N6 | app list opens and closes with Back and Home, Home does not recreate the screen, chosen columns and shortcuts are shown, letter headings, jumping with the strip, no headings while searching |
 | `SwipeUpGestureTest` | 8 | F40, F41 | opens from empty space, shortcuts and widgets, before the finger lifts; a page that scrolls goes first; nothing while editing, in other directions or from the bottom edge |
 | `WidgetEditTest` | 8 | F8, F31, F32 | side by side, holding a widget starts editing, dragging each handle, the buttons, removing |
+| `HomeAppsTest` | 5 | F42 to F46 | adding from the app's menu, not offered twice, beside a widget, tapping opens it, moving and removing, uninstalled apps go |
 | `AppSourceTest` | 4 | F11, F13, F17 | the list contains the system Settings app and launcher settings, has no duplicates, and reports changes |
 | `ThemeSwitchTest` | 1 | F19, F20 | the home screen follows every theme change made in Settings, several times over |
 | `NoAnimationTest` | 4 | N1 | resolved theme has a null window animation style; GridView has no layout animation; no view lifts or ripples when pressed |
@@ -56,19 +57,20 @@ The screen must be unlocked, and **Launcher must not be the emulator's default h
 
 | Command | Requirement | What it checks |
 |---|---|---|
-| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 128,329 bytes. |
+| `./gradlew sizeBudgetCheck` | N8 | Fails if the release APK is over 1 MB. Last result: 132,313 bytes. |
 | `./gradlew checkSbom` | N21 | Fails if the list of third-party parts is out of date. See [DEPENDENCIES.md](DEPENDENCIES.md). |
 | `./gradlew lintDebug` | – | Android's own code checks. No errors. |
 
 ## 4. Checks done by using the app
 
-Done on an Android 16 emulator with the release build on 2026-12-24, by a script that taps the screen like a user and reads back what is shown.
+Done on an Android 16 emulator with the release build on 2026-12-24 (apps on the home screen: 2026-12-27), by a script that taps the screen like a user and reads back what is shown.
 
 | Area | Requirements | What was checked | Result |
 |---|---|---|---|
 | Home | F1, F39 | Is the home app; Home and Back close the app list; Back never leaves the home screen | Pass |
 | Swipe up | F40, F41 | Opens the app list, also on Android 12; the bottom edge still goes Home with gesture navigation; swiping up to unlock the device does not open it | Pass |
 | Shortcuts | F24 to F30 | First-run apps, open, move, remove, replace, add, limit of five | Pass |
+| Apps on the home screen | F42, F44, F45 | Add three from the app list, kept after a restart, open one, remove one and still find it in the app list | Pass |
 | App list | F11 to F15 | Open an app, app info, a newly installed app appears, uninstall | Pass |
 | Letters | F34 to F38 | Headings, tapping and sliding along the strip, none while searching, also in the app chooser | Pass |
 | Uninstalled app | F29 | Its shortcut disappears; a switched-off app's shortcut stays | Pass |

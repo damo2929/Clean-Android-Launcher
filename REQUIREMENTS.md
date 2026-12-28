@@ -1,6 +1,6 @@
 # Launcher: requirements
 
-Status: version 0.9-RC2, 2026-12-24. Every requirement below is implemented. [TESTING.md](TESTING.md) shows how each one is checked, and [DESIGN.md](DESIGN.md) how it is built.
+Status: version 0.9-RC2, 2026-12-24. Every requirement below is implemented. Apps on the home screen (F42 to F46) were added on 2026-12-27 and are not in 0.9-RC2. [TESTING.md](TESTING.md) shows how each one is checked, and [DESIGN.md](DESIGN.md) how it is built.
 
 Requirement numbers never change, so they are not always in order. Items marked **[ASSUMED]** were chosen by the developer's recommendation and have not been explicitly confirmed by the owner.
 
@@ -27,6 +27,13 @@ A minimal Android home-screen app that launches applications and hosts widgets. 
 - **F39** Pressing Home closes anything open on top of the home screen: the app list, a menu, or widget editing. Back does the same, and never leaves the home screen.
 - **F40** Swiping up anywhere on the home screen opens the app list, as soon as the finger has moved far enough and without waiting for it to lift. The list appears instantly (N1). The "Apps" button does the same, for anyone who can't swipe.
 - **F41** The swipe never gets in the way of anything else. If the widget or page under the finger can still scroll up, it scrolls instead. A swipe does nothing while widgets are being edited or after a long press, and one that starts in Android's own gesture area at the bottom edge is left to Android. (With three-button navigation, Android itself passes on a swipe that slides up off the buttons, so that one does open the list.)
+
+### Apps on the home screen
+- **F42** Holding an app in the app list offers "Add to home screen" in its menu (F14). The app is then on the home screen as an icon with its name, and tapping it launches the app. (Chosen by the owner on 2026-12-27 instead of dragging.)
+- **F43** Apps share the widgets' rows, in one order (decided by the owner, 2026-12-27). An app is one of the 6 columns wide, and a new one goes last. There is no limit on their number; the page scrolls.
+- **F44** Holding an app on the home screen offers Move earlier, Move later and Remove from home screen. Removing it does not uninstall the app.
+- **F45** Apps on the home screen and their order survive a reboot and a launcher restart. They follow the same rule as shortcuts when an app is uninstalled or temporarily unavailable (F29). Home screens made before this feature are kept as they are.
+- **F46** **[ASSUMED]** An app can be on the home screen once, and may be in the shortcut bar as well. The menu does not offer to add one that is already there. The app list stays open after adding, with a short message, so that several can be added in a row.
 
 ### Shortcut bar
 - **F24** A fixed row of app shortcuts sits at the bottom of the home screen. Tapping one launches the app.

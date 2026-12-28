@@ -19,6 +19,9 @@
 
     <string name="apps_search">Search apps</string>
     <string name="apps_none">No apps found</string>
+    <string name="app_add_to_home">Add to home screen</string>
+    <string name="app_added_to_home">Added to the home screen</string>
+    <string name="home_app_remove">Remove from home screen</string>
     <string name="app_info">App info</string>
     <string name="app_uninstall">Uninstall</string>
     <string name="app_cannot_open">This app can\'t be opened right now</string>
