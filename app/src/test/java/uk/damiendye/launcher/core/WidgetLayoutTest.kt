@@ -4,7 +4,7 @@ package uk.damiendye.launcher.core
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** F6 to F9, F31, F33 and F42 to F46: arrange, change and store the home screen's widgets and apps. */
+/** F6 to F9, F31, F33 and F42 to F47: arrange, change and store the home screen's widgets and apps. */
 class WidgetLayoutTest {
 
     private val clock = PlacedWidget(id = 1, heightDp = 100)
@@ -135,8 +135,8 @@ class WidgetLayoutTest {
 
     @Test
     fun `full width widgets each get a row`() {
-        assertEquals(listOf(listOf(clock), listOf(mail), listOf(music)), layout.rows())
-        assertEquals(emptyList<List<PlacedWidget>>(), WidgetLayout().rows())
+        assertEquals(listOf(listOf(clock), listOf(mail), listOf(music)), layout.lines())
+        assertEquals(emptyList<List<PlacedWidget>>(), WidgetLayout().lines())
     }
 
     @Test
@@ -145,7 +145,7 @@ class WidgetLayoutTest {
         val b = PlacedWidget(2, 100, 3)
         val c = PlacedWidget(3, 100, 2)
         val d = PlacedWidget(4, 100, 5)
-        assertEquals(listOf(listOf(a, b), listOf(c), listOf(d)), WidgetLayout(listOf(a, b, c, d)).rows())
+        assertEquals(listOf(listOf(a, b), listOf(c), listOf(d)), WidgetLayout(listOf(a, b, c, d)).lines())
     }
 
     @Test
@@ -202,8 +202,58 @@ class WidgetLayoutTest {
         val apps = (1..8).map { PlacedApp(AppKey("p$it", "c", 0)) }
         assertEquals(
             listOf(listOf(narrow, apps[0]), apps.subList(1, 7), listOf(apps[7])),
-            WidgetLayout(listOf(narrow) + apps).rows(),
+            WidgetLayout(listOf(narrow) + apps).lines(),
         )
+    }
+
+    /** The rows, for layouts in which nothing is stacked. */
+    private fun WidgetLayout.lines() = rows(APP_HEIGHT).map { row -> row.map { it.single() } }
+
+    private val many = (1..20).map { PlacedApp(AppKey("p$it", "c", 0)) }
+
+    /** The rows as text: "w" for a widget, and an app's number. Stacked apps are joined by "/". */
+    private fun drawn(vararg items: HomeItem) = WidgetLayout(items.toList()).rows(APP_HEIGHT).map { row ->
+        row.joinToString(" ") { column ->
+            column.joinToString("/") { if (it is PlacedApp) it.key.packageName.drop(1) else "w" }
+        }
+    }
+
+    private fun apps(range: IntRange) = many.slice(range.first - 1 until range.last).toTypedArray()
+
+    @Test
+    fun `apps fill the space beside a tall widget, line by line`() {
+        val tall = PlacedWidget(1, 200, 3)
+        assertEquals(listOf("w 1/4 2/5 3"), drawn(tall, *apps(1..5)))
+        assertEquals(listOf("w 1/4 2/5 3/6", "7 8"), drawn(tall, *apps(1..8)))
+    }
+
+    @Test
+    fun `apps fill the space under apps on the other side of a widget`() {
+        assertEquals(listOf("1/3 2/4 w", "5"), drawn(*apps(1..2), PlacedWidget(1, 200, 4), *apps(3..5)))
+        assertEquals(listOf("1/3 w 2/4"), drawn(*apps(1..1), PlacedWidget(1, 200, 4), *apps(2..4)))
+    }
+
+    @Test
+    fun `only whole lines fit beside a widget, and the tallest widget counts`() {
+        assertEquals(listOf("w 1", "2"), drawn(PlacedWidget(1, 179, 5), *apps(1..2)))
+        assertEquals(listOf("w 1/2"), drawn(PlacedWidget(1, 180, 5), *apps(1..2)))
+        assertEquals(listOf("w 1", "2"), drawn(PlacedWidget(1, 40, 5), *apps(1..2)))
+        assertEquals(
+            listOf("w w 1/2/3", "4"),
+            drawn(PlacedWidget(1, 40, 3), PlacedWidget(2, 270, 2), *apps(1..4)),
+        )
+    }
+
+    @Test
+    fun `apps without a widget, or after a full width one, do not stack`() {
+        assertEquals(listOf("1 2 3 4 5 6", "7 8"), drawn(*apps(1..8)))
+        assertEquals(listOf("w", "1 2"), drawn(PlacedWidget(1, 400, 6), *apps(1..2)))
+    }
+
+    @Test
+    fun `a widget after stacked apps starts a new row`() {
+        val tall = PlacedWidget(1, 200, 4)
+        assertEquals(listOf("w 1/3 2", "w 4"), drawn(tall, *apps(1..3), PlacedWidget(2, 100, 1), *apps(4..4)))
     }
 
     @Test
@@ -232,5 +282,9 @@ class WidgetLayoutTest {
     fun `reconcile drops missing apps but keeps widgets and paused profiles`() {
         assertEquals(mixed.remove(maps), mixed.reconcile(setOf(phone), pausedProfiles = setOf(10L)))
         assertEquals(mixed.remove(maps).remove(workMail), mixed.reconcile(setOf(phone), pausedProfiles = emptySet()))
+    }
+
+    private companion object {
+        const val APP_HEIGHT = 90f
     }
 }

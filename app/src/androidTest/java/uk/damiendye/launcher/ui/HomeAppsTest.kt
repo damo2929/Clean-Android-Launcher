@@ -32,7 +32,7 @@ import uk.damiendye.launcher.data.AppSource
 import uk.damiendye.launcher.data.LauncherPrefs
 import uk.damiendye.launcher.data.WidgetLayoutStore
 
-/** F42 to F46, with real touches. Clears the launcher's settings, so use an emulator. */
+/** F42 to F47, with real touches. Clears the launcher's settings, so use an emulator. */
 @RunWith(AndroidJUnit4::class)
 class HomeAppsTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
@@ -156,6 +156,25 @@ class HomeAppsTest {
             assertEquals(a.top, b.top)
             assertTrue("$a is not beside $beside", a.left >= beside.right)
             assertTrue("$b is not beside $a", b.left >= a.right)
+        }
+    }
+
+    @Test
+    fun appsStackBesideATallWidget() {
+        val keys = source.load().take(5).map { it.key }
+        val tall = PlacedWidget(9001, 300, 4)
+        withHome(WidgetLayout(listOf(tall) + keys.map(::PlacedApp))) { home ->
+            instrumentation.waitForIdleSync()
+            val beside = home.read { it.findViewById<View>(R.id.widget_area).findViewWithTag<View>(tall.id).onScreen() }
+            val at = keys.map { key -> home.read { it.appView(key)!!.onScreen() } }
+            // Two columns are free: the third app is under the first, and the fourth under the second.
+            assertEquals(at[0].top, at[1].top)
+            assertEquals(at[0].left, at[2].left)
+            assertEquals(at[0].bottom, at[2].top)
+            assertEquals(at[1].left, at[3].left)
+            assertEquals(at[2].top, at[3].top)
+            assertEquals(at[2].bottom, at[4].top)
+            assertTrue("${at[4]} is not beside $beside", at.all { it.left >= beside.right && it.bottom <= beside.bottom })
         }
     }
 

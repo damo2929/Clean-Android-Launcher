@@ -31,6 +31,7 @@ A minimal Android home-screen app that launches applications and hosts widgets. 
 ### Apps on the home screen
 - **F42** Holding an app in the app list offers "Add to home screen" in its menu (F14). The app is then on the home screen as an icon with its name, and tapping it launches the app. (Chosen by the owner on 2026-12-27 instead of dragging.)
 - **F43** Apps share the widgets' rows, in one order (decided by the owner, 2026-12-27). An app is one of the 6 columns wide, and a new one goes last. There is no limit on their number; the page scrolls.
+- **F47** Apps fill the free space beside a tall widget: when the row's first line is full, the next apps go on further lines there, for as many whole lines as the widget is tall. This works with the widget on the left, on the right or in the middle. Their order does not change. (Asked for by the owner on 2026-12-28.)
 - **F44** Holding an app on the home screen offers Move earlier, Move later and Remove from home screen. Removing it does not uninstall the app.
 - **F45** Apps on the home screen and their order survive a reboot and a launcher restart. They follow the same rule as shortcuts when an app is uninstalled or temporarily unavailable (F29). Home screens made before this feature are kept as they are.
 - **F46** **[ASSUMED]** An app can be on the home screen once, and may be in the shortcut bar as well. The menu does not offer to add one that is already there. The app list stays open after adding, with a short message, so that several can be added in a row.

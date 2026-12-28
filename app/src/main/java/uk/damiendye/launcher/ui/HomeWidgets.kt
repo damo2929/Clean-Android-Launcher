@@ -38,7 +38,7 @@ import uk.damiendye.launcher.core.WidgetLayout
 import uk.damiendye.launcher.data.LauncherPrefs
 import uk.damiendye.launcher.data.WidgetLayoutStore
 
-/** The widgets and apps on the home screen: showing, adding, editing (F3 to F10, F31, F32, F42 to F46). */
+/** The widgets and apps on the home screen: showing, adding, editing (F3 to F10, F31, F32, F42 to F47). */
 class HomeWidgets(
     private val activity: Activity,
     private val area: LinearLayout,
@@ -215,20 +215,25 @@ class HomeWidgets(
     /** Rebuilds the rows. The widgets' own views are kept, so they do not have to load again. */
     private fun render() {
         area.removeAllViews()
-        for (items in layout.rows()) {
+        val density = activity.resources.displayMetrics.density
+        val apps = layout.apps.associateWith { key -> appView(key).also { it.tag = key } }
+        // All the same height, so that stacked apps line up (F47).
+        val appHeight = apps.values.maxOfOrNull { it.measure(UNLIMITED, UNLIMITED); it.measuredHeight } ?: 1
+        for (columns in layout.rows(appHeight / density)) {
             val row = LinearLayout(activity)
             row.weightSum = WidgetLayout.GRID_COLUMNS.toFloat()
             row.isBaselineAligned = false
-            for (item in items) {
-                val view = when (item) {
-                    is PlacedWidget -> frameFor(item)
-                    is PlacedApp -> appView(item.key).also { it.tag = item.key }
+            for (items in columns) {
+                val column = LinearLayout(activity)
+                column.orientation = LinearLayout.VERTICAL
+                for (item in items) {
+                    val (view, height) = when (item) {
+                        is PlacedWidget -> frameFor(item) to Math.round(item.heightDp * density)
+                        is PlacedApp -> apps.getValue(item.key) to appHeight
+                    }
+                    column.addView(view, LinearLayout.LayoutParams(MATCH, height))
                 }
-                val height = when (item) {
-                    is PlacedWidget -> Math.round(item.heightDp * activity.resources.displayMetrics.density)
-                    is PlacedApp -> WRAP
-                }
-                row.addView(view, LinearLayout.LayoutParams(0, height, item.columns.toFloat()))
+                row.addView(column, LinearLayout.LayoutParams(0, WRAP, items.first().columns.toFloat()))
             }
             area.addView(row, LinearLayout.LayoutParams(MATCH, WRAP))
         }
@@ -334,6 +339,7 @@ class HomeWidgets(
         const val HOST_ID = 1
         const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
         const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
+        const val UNLIMITED = View.MeasureSpec.UNSPECIFIED
     }
 }
 

@@ -64,16 +64,33 @@ data class WidgetLayout(val items: List<HomeItem> = emptyList()) {
         )
     }
 
-    /** An item goes beside the one before it if there is room, and otherwise starts a new row. */
-    fun rows(): List<List<HomeItem>> {
-        val rows = mutableListOf<MutableList<HomeItem>>()
+    /**
+     * The rows, each as its columns from left to right: a widget, or apps stacked from top to bottom.
+     * An item goes beside the one before it if there is room. Once the first line is full, apps go on further
+     * lines beside a tall widget (F47), as long as a whole line fits. Otherwise a new row starts.
+     */
+    fun rows(appHeightDp: Float): List<List<List<HomeItem>>> {
+        val rows = mutableListOf<List<MutableList<HomeItem>>>()
+        var row = mutableListOf<MutableList<HomeItem>>()
         var used = GRID_COLUMNS
+        var stacked = 0
         for (item in items) {
-            if (used + item.columns > GRID_COLUMNS) {
-                rows += mutableListOf<HomeItem>()
-                used = 0
+            if (item is PlacedApp && used == GRID_COLUMNS) {
+                val stacks = row.filter { it.first() is PlacedApp }
+                val tallest = row.maxOfOrNull { (it.first() as? PlacedWidget)?.heightDp ?: 0 } ?: 0
+                val linesBelow = (tallest / appHeightDp).toInt() - 1
+                if (stacked < stacks.size * linesBelow) {
+                    stacks[stacked++ % stacks.size] += item
+                    continue
+                }
             }
-            rows.last() += item
+            if (used + item.columns > GRID_COLUMNS) {
+                row = mutableListOf()
+                rows += row
+                used = 0
+                stacked = 0
+            }
+            row += mutableListOf(item)
             used += item.columns
         }
         return rows

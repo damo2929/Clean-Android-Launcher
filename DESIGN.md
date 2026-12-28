@@ -83,9 +83,10 @@ The pending id is kept in `onSaveInstanceState`, so the flow survives process de
 
 Phone, messages, browser and camera are found by resolving their standard intents, so the manifest `<queries>` block needs an entry for each.
 
-**Apps on the home screen (F42 to F46).**
+**Apps on the home screen (F42 to F47).**
 - They are kept in the same ordered list as the widgets, and in the same `widgets` preference: `app:package/class/profile` beside `id:height:columns`. Older layouts read unchanged. 0.9-RC2 skips the entries it doesn't know.
-- An app's cell is as tall as its icon and one line of text, so it grows with the font size (N13). A row is as tall as its tallest item. **Limit:** apps do not stack beside a tall widget, so the space under them stays empty.
+- An app's cell is as tall as its icon and one line of text, so it grows with the font size (N13). A row is as tall as its tallest item.
+- **Beside a tall widget (F47).** `WidgetLayout.rows` gives each row as columns: a widget, or apps stacked top to bottom. Once the first line is full, further apps go under the apps on it, line by line, while a whole line still fits in the height of the row's tallest widget. The height of an app's cell depends on the font, so `HomeWidgets` measures the cells and gives them all the same height, which keeps the lines straight. Nothing about this is stored. **Limit:** only apps stack. A widget always starts at the top of a row, so a short widget leaves the space under it empty.
 - Uninstalled apps are dropped at the same two moments as shortcuts: `onPackageRemoved`, and when the app list loads.
 - Edit mode selects widgets only. Apps have their own menu.
 

@@ -42,7 +42,7 @@ Then make it your home screen:
 - **Hold an app** to add it to your home screen, see its app info, or uninstall it.
 
 ### Apps on the home screen
-- **Add one:** hold it in the list of apps and choose **Add to home screen**. It goes after your widgets and other apps.
+- **Add one:** hold it in the list of apps and choose **Add to home screen**. It goes after your widgets and other apps, and fills the space beside a tall widget.
 - **Move or remove one:** hold it on the home screen. Removing it there does not uninstall it.
 
 ### Shortcuts at the bottom
