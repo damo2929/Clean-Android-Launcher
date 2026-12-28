@@ -31,6 +31,14 @@ Measured with the release build **before widget resizing and the letters were ad
 | Scrolling the app list, again | no dropped frames | 0 late | not measured |
 | Processor time while hidden for 30 s | none | not measured | none measurable |
 
+Processor time of the 0.9-RC3 release build, 2 minutes each on the Android 16 emulator (2026-12-28), with clock, calendar and test widgets. The launcher's own process only; the emulator cannot measure real battery use:
+
+| | No widget updates | 60 widget updates |
+|---|---|---|
+| Home screen showing | 20 ms | 330 ms (about 5 ms an update) |
+| Another app open | 0 | 0 |
+| Screen off | 0 | 0 |
+
 **On the phone:** 0.9-RC2 from Google Play. The old copy, signed with the PC's debug key, was uninstalled first with the owner's agreement, because Android will not replace an app signed with another key. Its layout went with it. Updates now come through Play. Never run `connectedDebugAndroidTest`, `installDebug` or a debug build with the phone plugged in.
 
 ## 2. Checked by hand on the emulator
